@@ -154,3 +154,26 @@ export function Maping () {
     </div>
   )
 }
+
+export function Notification({ message, type = "info" }) {
+  const colors = {
+    info: "#3b82f6",
+    success: "#22c55e",
+    warning: "#f59e0b",
+    error: "#ef4444"
+  };
+  return (
+    <div style={{
+      backgroundColor: colors[type] || colors.info,
+      color: "#fff",
+      padding: "12px 16px",
+      borderRadius: "6px",
+      margin: "10px 0",
+      display: "flex",
+      alignItems: "center",
+      gap: "10px"
+    }}>
+      <span>{message}</span>
+    </div>
+  );
+}
