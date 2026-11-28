@@ -177,3 +177,32 @@ export function Notification({ message, type = "info" }) {
     </div>
   );
 }
+
+export function ProgressBar({ value = 0, max = 100, color = "#3b82f6", height = 8, showLabel = true }) {
+  const percentage = Math.min(Math.max((value / max) * 100, 0), 100);
+  return (
+    <div style={{ width: "100%", margin: "10px 0" }}>
+      {showLabel && (
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
+          <span>Progress</span>
+          <span>{percentage.toFixed(0)}%</span>
+        </div>
+      )}
+      <div style={{
+        width: "100%",
+        height: `${height}px`,
+        backgroundColor: "#e5e7eb",
+        borderRadius: `${height / 2}px`,
+        overflow: "hidden"
+      }}>
+        <div style={{
+          width: `${percentage}%`,
+          height: "100%",
+          backgroundColor: color,
+          borderRadius: `${height / 2}px`,
+          transition: "width 0.3s ease"
+        }} />
+      </div>
+    </div>
+  );
+}
