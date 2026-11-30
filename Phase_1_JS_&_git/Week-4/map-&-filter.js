@@ -375,3 +375,31 @@ const users2 = [
 console.log(users2.map((ele) =>{
   return ele.name;
 }))
+
+// level 2
+
+const holdings = [
+  {symbol: "GOLD" , qty: 10 , avgPrice: 103},
+  {symbol: "TATA" , qty: 21 , avgPrice: 130}
+];
+console.log(holdings.map(ele =>{
+   ele.inverted = ele.avgPrice * ele.qty;
+  return ele;
+}))
+
+const numStr = [1032 , 2732 , 15000];
+console.log(numStr.map((ele) => {
+  const inFormatter = new Intl.NumberFormat("en-IN");
+  return "₹"+inFormatter.format(ele);
+}))
+
+const pnlList = [18, -2, 0, 145.5];
+const inrFormatter = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+const formattedPnl = pnlList.map((ele) => inrFormatter.format(ele));
+console.log(formattedPnl);
