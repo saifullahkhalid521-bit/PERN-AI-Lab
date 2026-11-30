@@ -355,3 +355,23 @@ const user1Fil = user1.filter((ele => {
   return ele.isActive === true;
 }))
 console.log(user1Fil);
+
+const arr = [2 , 5 , 8 , 11];
+console.log(arr.map((ele) => {
+  return ele * 3;
+}))
+
+const trm = ["  reliance" , " tcs" , "infy  "];
+console.log(trm.map(ele => {
+  const ele1 = ele.toUpperCase();
+  return ele1.trim(" ");
+}))
+
+const users2 = [
+  {id:1 , name: "Aarav" , active: true},
+  {id:2 , name: "Diya" , active: false},
+  {id:3 , name: "Kabir" , active: true}
+]
+console.log(users2.map((ele) =>{
+  return ele.name;
+}))
