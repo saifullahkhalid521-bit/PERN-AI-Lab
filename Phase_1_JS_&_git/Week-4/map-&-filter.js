@@ -403,3 +403,17 @@ const inrFormatter = new Intl.NumberFormat("en-IN", {
 
 const formattedPnl = pnlList.map((ele) => inrFormatter.format(ele));
 console.log(formattedPnl);
+
+// level 3
+
+const prices1 = [100, 200, 300];
+const doubled = prices1.map((price) => {
+   return price * 2;
+});
+console.log(doubled);
+
+const symbols = ["GOLD", "TATA"];
+const items = symbols.map((sym , index) => { 
+ return {ticker: sym, count: index+1} ; 
+});
+console.log(items);
