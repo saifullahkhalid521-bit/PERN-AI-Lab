@@ -110,3 +110,41 @@ export function ScoreList () {
     </div>
   )
 }
+
+// level 3
+export function BookCard({title , author}) {
+  return <div style={{border: "1px solid white"}}>
+    <h2>{title}</h2>
+    <h3>{author}</h3>
+  </div>
+}
+const books = [
+  { id: 1, title: "Rich Dad Poor Dad", author: "Robert" },
+  { id: 2, title: "Atomic Habits", author: "James Clear" }
+];
+export function BookList() {
+  return (
+    <div>
+      {books.map((ele) => (
+      <BookCard key={ele.id} title={ele.title} author={ele.author}/>
+      ))}
+    </div>
+  )
+}
+
+const movies = [
+  { id: 1, title: "Inception", genres: ["Sci-Fi", "Thriller"] },
+  { id: 2, title: "The Dark Knight", genres: ["Action", "Crime"] }
+];
+export function Movies () {
+  return <div>
+    {movies.map((ele) => (
+      <div key={ele.id}>
+        <h3 >{ele.title}</h3>
+        {ele.genres.map((elem) => (
+          <span key={elem}>{elem} </span>
+        ))}
+      </div>
+    ))}
+  </div>
+}
