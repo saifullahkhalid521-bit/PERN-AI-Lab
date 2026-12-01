@@ -148,3 +148,18 @@ export function Movies () {
     ))}
   </div>
 }
+
+const tasks = [
+  {id:1 , task: "Learn React" , isCompleted: true},
+  {id:2 , task: "Build Project" , isCompleted: false},
+]
+
+export function TaskLst() {
+  return (
+    <div>
+      {tasks.map((ele) =>(
+        <p key={ele.id}>{ele.isCompleted ?"✅":"⏳"}{ele.task}</p>
+      ))}
+    </div>
+  )
+} 
