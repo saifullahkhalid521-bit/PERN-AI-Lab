@@ -46,3 +46,22 @@ export function UserBadge({username , isAdmin}) {
     </div>
   );
 }
+
+// level 2
+export function TodoItem ({task , isDone}) {
+  return (
+    <div style={{border: "1px solid white", padding: "20px"}}>
+      {isDone ? <p style={{color: "green"}}>✅{task}</p> : <p style={{color: "red"}}>⏳{task}</p>}
+    </div>
+  );
+}
+
+export function TweetBox ({text}){
+  const Characters = text.length
+  return (
+    <div>
+      <p>{text}</p>
+      { Characters > 50 ?  <p style={{color: "red"}}>Text is too long!</p>: <p> Text is fine✅</p> }
+    </div>
+  )
+}
