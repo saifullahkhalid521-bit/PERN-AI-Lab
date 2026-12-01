@@ -65,3 +65,26 @@ export function TweetBox ({text}){
     </div>
   )
 }
+
+// Level 3
+export function StockStatus ({itemName , stock}) {
+  return (
+    <div>
+      <h3>{itemName}</h3>
+      {stock === 0 && <p style={{color:"red"}} > Out of Stock ❌ </p> }
+      {stock > 0 && stock < 5 && <p>Only few left! ⚠️</p> }
+      {stock > 5 && <p>In Stock ✅</p> }
+    </div>
+  )
+}
+
+export function CartSummary ({itemCount , isLoggedIn}) {
+  return (
+    <div>
+      <h2>Yourt Cart</h2>
+      {itemCount === 0 ? <p>Your cart is empty</p> : <p>You have {itemCount} items in cart.</p> }
+      {itemCount > 0 && isLoggedIn && <button>Procedd to Checkout</button>}
+      {itemCount > 0 && isLoggedIn === false && <p>Please log in to checkout.</p> }
+    </div>
+  );
+}
