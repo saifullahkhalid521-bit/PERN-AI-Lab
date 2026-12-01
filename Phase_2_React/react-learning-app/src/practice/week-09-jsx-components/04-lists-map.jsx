@@ -17,3 +17,24 @@ export function UserList () {
     </div>
   );
 }
+export function Child ({data}) {
+  return <div style={{border: "1px solid white" , padding: "10px"}}>
+    <h3>{data.title}</h3>
+    <p>Price: {data.price}</p>
+  </div>
+}
+
+const product = [
+  {id: 1 , title: "Laptop" , price: 50000},
+  {id: 2 , title: "Mobile" , price: 25000}
+];
+
+export function Parant () {
+  return (
+    <div>
+      {product.map((prod) => (
+        <Child key={prod.id} data={prod}/>
+      ))}
+    </div>
+  );
+}
