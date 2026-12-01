@@ -38,3 +38,22 @@ export function Parant () {
     </div>
   );
 }
+
+const details = [
+  {id: 1 , name: "Saif" , role: "Dev" , city:"Ranchi"},
+  {id: 2 , name: "Priya" , role: "Markting" , city:"Delhi"},
+  {id: 3 , name: "Rohit" , role: "Sales" , city:"Mumbai"},
+]
+export function CardRender () {
+  return (
+    <div>
+      {details.map((ele) => (
+        <div key={ele.id} style={{border:"2px solid white" , padding:"15px  10px"} }>
+          <h1>{ele.name}</h1>
+          <p>{ele.city}</p>
+          <p>{ele.role}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
