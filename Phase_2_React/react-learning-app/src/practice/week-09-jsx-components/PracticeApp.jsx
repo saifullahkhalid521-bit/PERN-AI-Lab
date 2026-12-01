@@ -4,7 +4,7 @@ import {Button, Greeting , Product , AlertButton} from "./03-props";
 import {UserList , Parant ,CardRender , ColorRend , SubjectList ,EmployeeList , ScoreList , BookList , Movies , TaskLst} from "./04-lists-map";
 import {SimpleCard} from "./prac-compo/05-simple-card";
 import {FruitList} from "./prac-compo/06-fruit-list";
-import {Greating , Notification , Result} from "./05-condition";
+import {Greating , Notification , Result , Weather , UserBadge} from "./05-condition";
 
 function clickBtn () {
   console.log("Button clicked!");
@@ -117,6 +117,11 @@ export function Condition () {
       <Greating isLoggedIn={false} />
       <Notification hasNotification={true} count={3}/>
       <Result/>
+      <Weather temperature={31} />
+      <Weather temperature={11} />
+      <Weather temperature={20} />
+      <UserBadge isAdmin={true} username={"Saifullah"} />
+      <UserBadge isAdmin={false} username={"Crab"} />
     </div>
   )
 }

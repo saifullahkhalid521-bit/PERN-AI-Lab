@@ -27,3 +27,22 @@ export function Result () {
     </div>
   );
 }
+
+// level 1
+export function Weather({temperature}) {
+  return (
+    <div>
+      {temperature >= 30 ? <h2>It's Hot! 🥵</h2> : <h2>normal temperature</h2> }
+      {temperature <= 15 &&  <h2>It's Cold!🥶 </h2>}
+    </div>
+  )
+}
+
+export function UserBadge({username , isAdmin}) {
+  return (
+    <div>
+      <h3>{username}</h3>
+      {isAdmin === true && <span>👑 Admin</span>}
+    </div>
+  );
+}
