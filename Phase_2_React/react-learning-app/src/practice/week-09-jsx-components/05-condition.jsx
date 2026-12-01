@@ -32,11 +32,25 @@ export function Result () {
 export function Weather({temperature}) {
   return (
     <div>
-      {temperature >= 30 ? <h2>It's Hot! 🥵</h2> : <h2>normal temperature</h2> }
+      {temperature >= 30 ? <h2>It's Hot! 🥵</h2> : <h2>Weather is Pleasant</h2> }
       {temperature <= 15 &&  <h2>It's Cold!🥶 </h2>}
     </div>
   )
 }
+// nested ternary
+// export function Weather({ temperature }) {
+//   return (
+//     <div>
+//       {temperature >= 30 ? (
+//         <h2>It's Hot! 🥵</h2>
+//       ) : temperature <= 15 ? (
+//         <h2>It's Cold! 🥶</h2>
+//       ) : (
+//         <h2>Weather is Pleasant! 😊</h2>
+//       )}
+//     </div>
+//   );
+// }
 
 export function UserBadge({username , isAdmin}) {
   return (
@@ -73,7 +87,7 @@ export function StockStatus ({itemName , stock}) {
       <h3>{itemName}</h3>
       {stock === 0 && <p style={{color:"red"}} > Out of Stock ❌ </p> }
       {stock > 0 && stock < 5 && <p>Only few left! ⚠️</p> }
-      {stock > 5 && <p>In Stock ✅</p> }
+      {stock >= 5 && <p>In Stock ✅</p> }
     </div>
   )
 }
