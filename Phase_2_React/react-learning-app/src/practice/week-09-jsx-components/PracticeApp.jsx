@@ -1,7 +1,7 @@
 // import UserProfile from "./01-user-card";
 import { UserCard, UserProfile , JsxBasics , MyInfo  } from "./01-user-card";
 import {Button, Greeting , Product , AlertButton} from "./03-props";
-import {UserList , Parant ,CardRender} from "./04-lists-map";
+import {UserList , Parant ,CardRender , ColorRend , SubjectList} from "./04-lists-map";
 import {SimpleCard} from "./prac-compo/05-simple-card";
 import {FruitList} from "./prac-compo/06-fruit-list";
 
@@ -98,6 +98,8 @@ export function MapOne () {
         ))}
         <Parant />
         <CardRender/>
+        <ColorRend/>
+        <SubjectList/>
     </div>
   );
 }

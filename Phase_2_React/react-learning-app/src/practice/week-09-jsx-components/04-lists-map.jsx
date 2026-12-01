@@ -57,3 +57,28 @@ export function CardRender () {
     </div>
   )
 }
+
+// Map practice level by level
+
+// level1
+const colors = ["Red" ,  "Green" , "Blue" , "Yellow"];
+export function ColorRend() {
+  return (
+    <div>
+      <ul style={{ listStyle:"none"}}>
+        {colors.map((ele , index) => (
+          <li key={index}>{ele}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+const subjects = ["Math" , "Science" , "English"];
+export function SubjectList () {
+  return <div>
+    {subjects.map((ele) => (
+      <h3>{ele}</h3>
+    ))}
+  </div>
+}
