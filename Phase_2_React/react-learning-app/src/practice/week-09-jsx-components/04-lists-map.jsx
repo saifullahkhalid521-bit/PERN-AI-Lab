@@ -82,3 +82,31 @@ export function SubjectList () {
     ))}
   </div>
 }
+
+// level 2
+const employees = [
+  { id: 1, name: "Saif", role: "Developer" },
+  { id: 2, name: "Khalid", role: "Designer" },
+  { id: 3, name: "Robot", role: "Manager" }
+];
+export function EmployeeList() {
+  return <div>
+    {employees.map((ele) => (
+      <div key={ele.id} style ={{border : "1px solid gray" , margin: "10px"}} >
+        <h3>{ele.name}</h3>
+        <p>{ele.role} </p>
+      </div>
+    ))}
+  </div>
+}
+
+const scores = [45 , 80 , 60 , 95 , 30];
+export function ScoreList () {
+  return (
+    <div>
+      {scores.map((ele) => (
+        <p style={{color: ele>50 ? "green": "red"}}>Score: {ele}</p>
+      ))}
+    </div>
+  )
+}
