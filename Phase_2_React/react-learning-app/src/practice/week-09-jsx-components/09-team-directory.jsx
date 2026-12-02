@@ -58,3 +58,38 @@ export function MenuList () {
     </>
   )
 }
+
+export function AlertBox ({type , children}) {
+  return (
+    <>
+    {type === "success" ? (<div style={{backgroundColor: "#d4edda"}}>{children}</div>) : type === "error" ? (<div style={{backgroundColor:"#f8d7da"}} >{children}</div>) : (<div style={{backgroundColor: "#FFFFE0"}}>{children}</div> ) }
+    </>
+  )
+}
+
+
+const products = [
+  { id: 1, name: "Laptop", price: 50000, inStock: true },
+  { id: 2, name: "Mouse", price: 500, inStock: false },
+  { id: 3, name: "Keyboard", price: 1500, inStock: true }
+];
+
+export function ProductCard ({name , price , inStock}) {
+  return (
+    <div style={{width:"20%" , border:"1px solid white" , borderRadius: "8px" , padding: "20px" , margin :  "10px"}}>
+      <h3>{name}</h3>
+      <p>₹{price}</p>
+      {inStock ? <button>Add to Cart</button> : <button type="button" disabled>Out of Stock</button> }
+    </div>
+  )
+}
+
+export function ProductGrid () {
+  return (
+    <div style={{display: "flex" , justifyContent: "center" , alignItems: "center"}}>
+      {products.map((ele) => (
+        <ProductCard key={ele.id} name={ele.name} price={ele.price} inStock={ele.inStock} />
+      ))}
+    </div>
+  )
+}
