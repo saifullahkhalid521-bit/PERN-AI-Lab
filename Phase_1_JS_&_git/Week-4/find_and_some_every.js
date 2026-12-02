@@ -541,3 +541,32 @@ const categories = ["fmcg", "Banking & Finance", "IT Services", "Pharma"];
 console.log(categories.find((ele) => {
   return ele.toLocaleLowerCase() === "banking & Finance".toLowerCase()
 }))
+
+
+//some
+const positions = [
+  { symbol: "GOLD", pnl: 18 },
+  { symbol: "TATA", pnl: -2 },
+  { symbol: "HDFC", pnl: 120 }
+];
+console.log(positions.some((ele) => {
+  return ele.pnl < 0;
+}))
+
+const cart1 = [
+  { title: "Notebook", stockLeft: 12 },
+  { title: "Mechanical Pencil", stockLeft: 0 },
+  { title: "Sketchpad", stockLeft: 4 }
+];
+console.log(cart1.some((ele) => {
+  return ele.stockLeft === 0;
+}))
+
+const tasks = [
+  { id: 1, title: "Update CSS grid", priority: "low", dueSoon: false },
+  { id: 2, title: "Fix mobile table scroll", priority: "high", dueSoon: true },
+  { id: 3, title: "Write unit tests", priority: "medium", dueSoon: false }
+];
+console.log(tasks.some((ele) => {
+  return ele.priority === "high" || ele.dueSoon === true;
+}))
