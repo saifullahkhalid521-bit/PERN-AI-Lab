@@ -343,3 +343,44 @@ const product = {
 
 const {prid , prname , price , category , inStock} = product; 
 console.log(prname , price);
+
+
+const toptwo = ["GOLD" , "TATA"];
+const holding = { symbol: "GOLD", qty: 10, avgPrice: 103 };
+const [stk1 , stk2] = toptwo;
+console.log(stk1 , stk2);
+const {symbol , qty} = holding;
+console.log(symbol , qty);
+
+const position = {
+  ticker: "RELIANCE",
+  metrics: {
+    invested: 25000,
+    currentValue: 27450
+  }
+};
+const {ticker: stockCode , metrics: {invested , currentValue}  , note = "No note added"} = position;
+console.log(stockCode , invested , currentValue , note);
+
+const trades = [
+  { id: 1, side: "BUY", qty: 10, price: 103, meta: { exchange: "NSE" } },
+  { id: 2, side: "SELL", qty: 5, price: 108 }
+];
+
+function summarizeTrade({ side, qty, price, meta: { exchange = "UNKNOWN" } = {} }) {
+  return `${side} ${qty} @ ₹${price} on ${exchange}`;
+}
+
+console.log(summarizeTrade(trades[0])); 
+console.log(summarizeTrade(trades[1])); 
+
+
+const [latestTrade, ...olderTrades] = trades;
+
+console.log(latestTrade);
+console.log(olderTrades);
+let a7 = 10;
+let b7 = 25;
+[a7, b7] = [b7, a7];
+
+console.log(a7, b7);

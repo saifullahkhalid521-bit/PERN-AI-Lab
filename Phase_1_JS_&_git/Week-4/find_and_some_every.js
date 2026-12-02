@@ -517,3 +517,77 @@ const students1 = [
 console.log(students1.every((ele => {
   return ele.score > 50;
 })))
+
+// find
+const holdings = [
+  { id: 101, symbol: "GOLD", qty: 10, currentPrice: 105 },
+  { id: 102, symbol: "TATA", qty: 21, currentPrice: 130 },
+  { id: 103, symbol: "INFY", qty: 5, currentPrice: 1520 }
+];
+console.log(holdings.find((ele) => {
+  return ele.symbol === "TATA";
+}))
+
+const orders = [
+  { orderId: "ORD-1", total: 450, status: "COMPLETED" },
+  { orderId: "ORD-2", total: 3200, status: "PENDING" },
+  { orderId: "ORD-3", total: 5800, status: "COMPLETED" }
+];
+console.log(orders.find((ele) => {
+  return ele.total >= 2000;
+}))
+
+const categories = ["fmcg", "Banking & Finance", "IT Services", "Pharma"];
+console.log(categories.find((ele) => {
+  return ele.toLocaleLowerCase() === "banking & Finance".toLowerCase()
+}))
+
+
+//some
+const positions = [
+  { symbol: "GOLD", pnl: 18 },
+  { symbol: "TATA", pnl: -2 },
+  { symbol: "HDFC", pnl: 120 }
+];
+console.log(positions.some((ele) => {
+  return ele.pnl < 0;
+}))
+
+const cart1 = [
+  { title: "Notebook", stockLeft: 12 },
+  { title: "Mechanical Pencil", stockLeft: 0 },
+  { title: "Sketchpad", stockLeft: 4 }
+];
+console.log(cart1.some((ele) => {
+  return ele.stockLeft === 0;
+}))
+
+const tasks = [
+  { id: 1, title: "Update CSS grid", priority: "low", dueSoon: false },
+  { id: 2, title: "Fix mobile table scroll", priority: "high", dueSoon: true },
+  { id: 3, title: "Write unit tests", priority: "medium", dueSoon: false }
+];
+console.log(tasks.some((ele) => {
+  return ele.priority === "high" || ele.dueSoon === true;
+}))
+
+//every
+const formFields = [
+  { name: "symbol", value: "TATA", isValid: true },
+  { name: "quantity", value: "21", isValid: true },
+  { name: "price", value: "", isValid: false }
+];
+console.log(formFields.every((ele) => {
+  return ele.isValid === true;
+}))
+
+const students12 = [
+  { name: "Rohan", marks: [78, 82, 65] },
+  { name: "Meera", marks: [90, 88, 94] },
+  { name: "Zoya", marks: [71, 38, 80] }
+];
+console.log(students12.every((ele) =>{
+  return ele.marks.every((elem) => {
+    return elem >= 40;
+  })
+}))

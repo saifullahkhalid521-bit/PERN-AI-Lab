@@ -248,3 +248,25 @@ function calculateTotal (...price) {
   },0)
 }
 console.log(calculateTotal(12 , 34 , 1 , 43));
+
+function sumAmounts (...amounts) {
+  return amounts.reduce((acc , ele) => {
+    acc = acc + ele;
+    return acc;
+  }, 0)
+}
+console.log(sumAmounts(1 ,2 , 3 , 4 , 5));
+console.log(sumAmounts(500));
+console.log(sumAmounts());
+
+const order = {
+  id: "ORD-109",
+  symbol: "TATA",
+  qty: 21,
+  price: 130,
+  source: "web",
+  tags: ["swing", "nse"]
+};
+const {id , symbol ,qty , ...extraDetails} = order;
+console.log(id , symbol , qty);
+console.log(extraDetails);
