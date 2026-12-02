@@ -5,6 +5,7 @@ import {UserList , Parant ,CardRender , ColorRend , SubjectList ,EmployeeList , 
 import {SimpleCard} from "./prac-compo/05-simple-card";
 import {FruitList} from "./prac-compo/06-fruit-list";
 import {Greating , Notification , Result , Weather , UserBadge , TodoItem , TweetBox , StockStatus , CartSummary} from "./05-condition";
+import {TeamDirectory} from "./09-team-directory";
 
 function clickBtn () {
   console.log("Button clicked!");
@@ -131,6 +132,14 @@ export function Condition () {
       <CartSummary itemCount={5} isLoggedIn={true} />
       <CartSummary itemCount={0} isLoggedIn={true} />
       <CartSummary itemCount={5} isLoggedIn={false} />
+    </div>
+  )
+}
+
+export function StandAloneCompo () {
+  return (
+    <div>
+      <TeamDirectory/>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import {PracticeApp , BrokenComponent , StyledBox , ProfileCard2 , MapOne , Condition} from "./practice/week-09-jsx-components/PracticeApp";
+import {PracticeApp , BrokenComponent , StyledBox , ProfileCard2 , MapOne , Condition , StandAloneCompo} from "./practice/week-09-jsx-components/PracticeApp";
 
 import {Heading , Avatar , Badge, DetailCard, DaysList, Counter, ColorBoxes , ProductTag , FruitList , StudentList , Maping ,ProgressBar} from "./practice/week-09-jsx-components/pracWeek9";
 
@@ -14,6 +14,7 @@ function App() {
     <ProfileCard2/>
     <MapOne/>
     <Condition/>
+    <StandAloneCompo/>
 
     {/* <Heading text = "Welcome to React" size={32}/>
     <Avatar imageUrl = "https://picsum.photos/seed/picsum/200/300"  name = "Dog Face" />
