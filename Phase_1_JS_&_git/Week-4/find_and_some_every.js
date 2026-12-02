@@ -517,3 +517,27 @@ const students1 = [
 console.log(students1.every((ele => {
   return ele.score > 50;
 })))
+
+// find
+const holdings = [
+  { id: 101, symbol: "GOLD", qty: 10, currentPrice: 105 },
+  { id: 102, symbol: "TATA", qty: 21, currentPrice: 130 },
+  { id: 103, symbol: "INFY", qty: 5, currentPrice: 1520 }
+];
+console.log(holdings.find((ele) => {
+  return ele.symbol === "TATA";
+}))
+
+const orders = [
+  { orderId: "ORD-1", total: 450, status: "COMPLETED" },
+  { orderId: "ORD-2", total: 3200, status: "PENDING" },
+  { orderId: "ORD-3", total: 5800, status: "COMPLETED" }
+];
+console.log(orders.find((ele) => {
+  return ele.total >= 2000;
+}))
+
+const categories = ["fmcg", "Banking & Finance", "IT Services", "Pharma"];
+console.log(categories.find((ele) => {
+  return ele.toLocaleLowerCase() === "banking & Finance".toLowerCase()
+}))
