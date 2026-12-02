@@ -308,3 +308,18 @@ const updates = {
 
 const mergedProduct = {...baseProduct, ...updates};
 console.log(mergedProduct);
+
+const coreTabs = ["Dashboard", "Individuals", "Holdings"];
+const extraTabs = ["Transactions", "Reports"];
+console.log( ...coreTabs , ...extraTabs);
+
+const holding = {
+  symbol: "TATA",
+  qty: 21,
+  avgPrice: 130,
+  currentPrice: 130
+};
+const updateHolding = {...holding}
+updateHolding.currentPrice = 142.5;
+updateHolding.sector = "Auto";
+console.log(updateHolding);
