@@ -5,7 +5,7 @@ import {UserList , Parant ,CardRender , ColorRend , SubjectList ,EmployeeList , 
 import {SimpleCard} from "./prac-compo/05-simple-card";
 import {FruitList} from "./prac-compo/06-fruit-list";
 import {Greating , Notification , Result , Weather , UserBadge , TodoItem , TweetBox , StockStatus , CartSummary} from "./05-condition";
-import {TeamDirectory} from "./09-team-directory";
+import {TeamDirectory , SocialPost , MenuList} from "./09-team-directory";
 
 function clickBtn () {
   console.log("Button clicked!");
@@ -140,6 +140,8 @@ export function StandAloneCompo () {
   return (
     <div>
       <TeamDirectory/>
+      <SocialPost username={"Saifullah"} caption={"morning of the day"} likes={43}/>
+      <MenuList/>
     </div>
   )
 }

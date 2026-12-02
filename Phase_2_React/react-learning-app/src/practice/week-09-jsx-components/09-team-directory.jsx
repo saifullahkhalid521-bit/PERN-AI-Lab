@@ -28,3 +28,33 @@ export function TeamDirectory () {
     </div>
   );
 }
+
+export function SocialPost ({username , caption , likes= 0}) {
+  return (
+    <div style={{border: "1px solid white" , borderRadius: "8px" , padding: "20px  15px", width: "20%"}}>
+      <h4>{username}</h4>
+      <p>{caption}</p>
+      {likes === 0 ? <span>No likes yet</span> : <span>{likes} Likes ❤️</span> }
+    </div>
+  )
+}
+
+
+const menu = [
+  { id: 1, item: "Pizza", isVeg: true, price: 250 },
+  { id: 2, item: "Burger", isVeg: false, price: 150 },
+  { id: 3, item: "Pasta", isVeg: true, price: 200 }
+];
+export function MenuList () {
+  return (
+    <>
+    {menu.map((ele) => (
+      <div key={ele.id}>
+        <h3>{ele.item}</h3>
+        <p>{ele.price}</p>
+        {ele.isVeg ? <span>🟢 Veg</span> : <span>🔴 Non-Veg</span> }
+      </div>
+    ))}
+    </>
+  )
+}
