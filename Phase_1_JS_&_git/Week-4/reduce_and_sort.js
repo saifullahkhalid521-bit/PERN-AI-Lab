@@ -797,3 +797,21 @@ const totalSpending = transactions.reduce((acc , ele) => {
   return acc;
 },0)
 console.log(totalSpending);
+
+console.log("🫡🫡🫡🫡")
+//reduce
+const holdings = [
+  { symbol: "GOLD", qty: 10, currentPrice: 105 },
+  { symbol: "TATA", qty: 21, currentPrice: 130 },
+  { symbol: "INFY", qty: 5, currentPrice: 1520 }
+];
+console.log(holdings.reduce((acc , ele) =>{
+  acc = acc + ele.qty * ele.currentPrice
+  return acc;
+} , 0));
+
+const transactions1 = ["BUY", "SELL", "BUY", "BUY", "DIVIDEND", "SELL"];
+console.log(transactions1.reduce((acc , ele) => {
+  acc[ele] = (acc[ele] || 0) + 1;
+  return acc;
+}, {}))
