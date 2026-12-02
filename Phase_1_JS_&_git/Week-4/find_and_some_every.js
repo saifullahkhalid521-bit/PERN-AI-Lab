@@ -570,3 +570,24 @@ const tasks = [
 console.log(tasks.some((ele) => {
   return ele.priority === "high" || ele.dueSoon === true;
 }))
+
+//every
+const formFields = [
+  { name: "symbol", value: "TATA", isValid: true },
+  { name: "quantity", value: "21", isValid: true },
+  { name: "price", value: "", isValid: false }
+];
+console.log(formFields.every((ele) => {
+  return ele.isValid === true;
+}))
+
+const students12 = [
+  { name: "Rohan", marks: [78, 82, 65] },
+  { name: "Meera", marks: [90, 88, 94] },
+  { name: "Zoya", marks: [71, 38, 80] }
+];
+console.log(students12.every((ele) =>{
+  return ele.marks.every((elem) => {
+    return elem >= 40;
+  })
+}))
