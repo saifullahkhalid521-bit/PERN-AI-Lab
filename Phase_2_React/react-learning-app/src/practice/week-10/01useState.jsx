@@ -42,3 +42,25 @@ export function SecretMessage () {
     </div>
   )
 }
+
+export function GreetingBox () {
+  const [gta , setGta] = useState("Hello Guest");
+  return (
+    <div>
+    <h2>{gta}</h2>
+    <button onClick={() => setGta("Welcome Admin!👑")} >Login as Admin</button>
+    </div>
+  )
+}
+
+export function ColorChanger () {
+  const [color , setColor] = useState("White");
+  return (
+    <>
+    <h2 style={{color : color}} >My favorite color is {color}</h2>
+    <button onClick={()=> setColor("Red")}>Red</button>
+    <button onClick={()=> setColor("Blue")}>Blue</button>
+    <button onClick={()=> setColor("Green")}>Green</button>
+    </>
+  )
+}
