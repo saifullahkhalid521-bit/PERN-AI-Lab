@@ -1,4 +1,4 @@
-import {Counter , Counter2 ,SecretMessage , GreetingBox , ColorChanger , FixedCounter , DoubleCounter ,AgeCounter , ToggleTheme} from "./practice/week-10/01useState"
+import {Counter , Counter2 ,SecretMessage , GreetingBox , ColorChanger , FixedCounter , DoubleCounter ,AgeCounter , ToggleTheme , ShoppingCart ,ScoreTracker , StepCounter} from "./practice/week-10/01useState"
 
 function App () {
   return (
@@ -12,6 +12,9 @@ function App () {
       <DoubleCounter/>
       <AgeCounter/>
       <ToggleTheme/>
+      <ShoppingCart/>
+      <ScoreTracker/>
+      <StepCounter/>
     </div>
   )
 }
