@@ -86,6 +86,8 @@ export function FixedCounter () {
   )
 }
 
+// ---------------------------------------------------------------------------
+
 // level 1
 export function DoubleCounter () {
   const [count , setCount] = useState(1);
@@ -135,6 +137,8 @@ export function ToggleTheme () {
     </div>
   )
 }
+
+// -----------------------------------------------------------------------------------------------------------------------------------------------
 
 // level 2
 export function ShoppingCart () {
