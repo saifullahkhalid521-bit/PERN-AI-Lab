@@ -1,4 +1,4 @@
-import {Counter , Counter2 ,SecretMessage , GreetingBox , ColorChanger} from "./practice/week-10/01useState"
+import {Counter , Counter2 ,SecretMessage , GreetingBox , ColorChanger , FixedCounter} from "./practice/week-10/01useState"
 
 function App () {
   return (
@@ -8,6 +8,7 @@ function App () {
       <SecretMessage/>
       <GreetingBox/>
       <ColorChanger/>
+      <FixedCounter/>
     </div>
   )
 }

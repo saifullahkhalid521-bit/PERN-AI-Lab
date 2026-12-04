@@ -64,3 +64,24 @@ export function ColorChanger () {
     </>
   )
 }
+
+export function FixedCounter () {
+  const [count , setCount] = useState(0);
+  function handleTripleClick() {
+    setCount(prev => prev + 1);
+    setCount(prev => prev + 1);
+    setCount(prev => prev + 1);
+  }
+  function handleTripleClickMNS() {
+    setCount(prev => prev - 1);
+    setCount(prev => prev - 1);
+    setCount(prev => prev - 1);
+  }
+  return (
+    <div>
+      <h2>Count : {count}</h2>
+      <button onClick={handleTripleClick}>Add 3 Points</button>
+      <button onClick={handleTripleClickMNS}>Remove 3 Points</button>
+    </div>
+  )
+}
