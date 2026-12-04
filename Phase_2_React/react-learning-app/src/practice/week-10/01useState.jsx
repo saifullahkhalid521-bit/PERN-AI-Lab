@@ -85,3 +85,53 @@ export function FixedCounter () {
     </div>
   )
 }
+
+// level 1
+export function DoubleCounter () {
+  const [count , setCount] = useState(1);
+  function DoublePLS () {
+    setCount (perv => perv + perv);
+    // setCount (perv => perv + perv);
+  }
+  return (
+    <>
+    <h2>Counter: {count}</h2>
+    <button onClick={DoublePLS}>Double it</button>
+    </>
+  )
+}
+
+export function AgeCounter () {
+  const [age , setAge] = useState(18);
+
+  const teelSaal = () => {
+    setAge(prevAge => prevAge + 1)
+    setAge(prevAge => prevAge + 1)
+    setAge(prevAge => prevAge + 1)
+  }
+  const backTime = () => {
+    setAge(prevAge => prevAge -1)
+    setAge(prevAge => prevAge -1)
+    setAge(prevAge => prevAge -1)
+    setAge(prevAge => prevAge -1)
+    setAge(prevAge => prevAge -1)
+  }
+  return (
+    <>
+    <h2>Age: {age}</h2>
+    <button onClick={teelSaal}>Celebrate Birthday</button>
+    <button onClick={backTime}>Time Travel Back</button>
+    </>
+  )
+}
+
+export function ToggleTheme () {
+  const [isDarkMode , setIsDarkMode] = useState(false);
+  return (
+    <div style={{backgroundColor: isDarkMode ? "white" : "gray" , width :"100px" , height: "100px" , margin : " 20px auto" , display: "flex" , justifyContent: "center" , alignItems: "center"}}>
+      <button onClick={() => setIsDarkMode(prevMode => !prevMode)}
+        style={{ height: "20px"}}
+        >change color</button>
+    </div>
+  )
+}
