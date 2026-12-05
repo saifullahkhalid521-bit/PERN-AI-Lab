@@ -186,3 +186,25 @@ export function StepCounter () {
     </div>
   )
 }
+
+export function NotificationBell () {
+  const [count , setCount] = useState(0);
+  const [isOpen , setIsOpen] = useState(false);
+
+  function btnWork () {
+    setCount(prev => prev + 1);
+    setIsOpen(prev => !prev);
+  }
+
+  return (
+    <div>
+      {isOpen && count > 0 
+      ? <h3>You have {count} messages </h3> 
+      :count === 0
+      ? <h3>You don't have any notification</h3>
+      : <h3>check your notification</h3>
+      }
+      <button onClick={btnWork}>Notifications</button>
+    </div>
+  )
+}
