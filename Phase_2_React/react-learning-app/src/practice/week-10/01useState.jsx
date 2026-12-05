@@ -208,3 +208,20 @@ export function NotificationBell () {
     </div>
   )
 }
+
+export function TempConverter () {
+  const [celsius , setCelsius] = useState(0);
+
+  return (
+    <div>
+      <h2>{celsius}°C is equal to {celsius * 9/5 + 32}°F</h2>
+      <h3> {celsius >= 40 
+      ? "It's too hot!" 
+      : celsius <= 0 
+      ? "It's freezing!" : "modarate temperature"}
+      </h3>
+      <button onClick={() => setCelsius(prev => prev - 10)} >-10°C</button>
+      <button onClick={() => setCelsius(prev => prev + 10)} >+10°C</button>
+    </div>
+  )
+}
