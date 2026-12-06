@@ -29,3 +29,54 @@ export function MultipleInputs () {
     </div>
   )
 }
+
+
+export function ObjectStateForm() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    city: ""
+  });
+
+  function handleChange(e) {
+    const { name, value } = e.target; // Destructuring
+    
+    setFormData((prevData) => ({
+      ...prevData,      // Puraana data safe rakhne ke liye
+      [name]: value     // Jo input change hua, uski nayi value daal do
+    }));
+  }
+
+  return (
+    <div>
+      {/* Input 1 */}
+      <input 
+        type="text" 
+        name="firstName" 
+        placeholder="First Name"
+        value={formData.firstName} 
+        onChange={handleChange} 
+      />
+
+      {/* Input 2 */}
+      <input 
+        type="text" 
+        name="lastName" 
+        placeholder="Last Name"
+        value={formData.lastName} 
+        onChange={handleChange} 
+      />
+
+      {/* Input 3 */}
+      <input 
+        type="text" 
+        name="city" 
+        placeholder="City"
+        value={formData.city} 
+        onChange={handleChange} 
+      />
+
+      <h3>Live Output: {formData.firstName} {formData.lastName} from {formData.city}</h3>
+    </div>
+  );
+}
