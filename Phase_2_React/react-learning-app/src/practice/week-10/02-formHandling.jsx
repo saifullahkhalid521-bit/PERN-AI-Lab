@@ -29,3 +29,25 @@ export function MultipleInputs () {
     </div>
   )
 }
+
+export function ObjectStateForm () {
+  const [formData , setFormData] = useState({
+    firstName: "",
+    lastName : "",
+    city : ""
+  });
+
+  function handleChange(e) {
+    const {name , value} = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData, [name]: value
+    }));
+  }
+
+  return (
+    <div>
+      <input type="text" name="firstName" placeholder="First Name" value={formData.firstName} onChange={handleChange} />
+    </div>
+  )
+}
