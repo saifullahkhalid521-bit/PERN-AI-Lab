@@ -103,3 +103,14 @@ export function EmailInput () {
     </div>
   )
 }
+
+export function PasswordChecker () {
+  const [password , setPassword] = useState("");
+  return (
+    <div>
+      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <button onClick={() => setPassword("")}>Clear</button>
+      {password.length === 0 ? <p>Enter password</p> : password.length < 6 ? <p style={{color:"orange"}}> Password is too short!</p> : <p style={{color:"green"}}>Strong password!</p>}
+    </div>
+  )
+}
