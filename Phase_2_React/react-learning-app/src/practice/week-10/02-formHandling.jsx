@@ -80,3 +80,15 @@ export function ObjectStateForm() {
     </div>
   );
 }
+// ------------------------------------------------------------------------------------------------------------------------------ 
+
+export function TargerAlert () {
+  const [target , setTarget] = useState(0);
+
+  return (
+    <div>
+      <input type="text" value={target} onChange={(e) => setTarget(e.target.value)} />
+      <h3>{target <= 0 ? "Enter a target price" : "Alert set at " +  target } </h3>
+    </div>
+  )
+}
