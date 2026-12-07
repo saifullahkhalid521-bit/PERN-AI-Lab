@@ -92,3 +92,14 @@ export function TargerAlert () {
     </div>
   )
 }
+
+export function EmailInput () {
+  const [email , setEmail] = useState("");
+  return (
+    <div>
+      <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} />
+      {email.includes("@") ? <p style={{color: "green"}}>Typing: {email}</p> : <p style={{color : "red"}}>Invalid Email Format</p> }
+      
+    </div>
+  )
+}
