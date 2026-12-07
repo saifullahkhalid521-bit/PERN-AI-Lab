@@ -80,3 +80,37 @@ export function ObjectStateForm() {
     </div>
   );
 }
+// ------------------------------------------------------------------------------------------------------------------------------ 
+
+export function TargerAlert () {
+  const [target , setTarget] = useState(0);
+
+  return (
+    <div>
+      <input type="text" value={target} onChange={(e) => setTarget(e.target.value)} />
+      <h3>{target <= 0 ? "Enter a target price" : "Alert set at " +  target } </h3>
+    </div>
+  )
+}
+
+export function EmailInput () {
+  const [email , setEmail] = useState("");
+  return (
+    <div>
+      <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} />
+      {email.includes("@") ? <p style={{color: "green"}}>Typing: {email}</p> : <p style={{color : "red"}}>Invalid Email Format</p> }
+      
+    </div>
+  )
+}
+
+export function PasswordChecker () {
+  const [password , setPassword] = useState("");
+  return (
+    <div>
+      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <button onClick={() => setPassword("")}>Clear</button>
+      {password.length === 0 ? <p>Enter password</p> : password.length < 6 ? <p style={{color:"orange"}}> Password is too short!</p> : <p style={{color:"green"}}>Strong password!</p>}
+    </div>
+  )
+}
