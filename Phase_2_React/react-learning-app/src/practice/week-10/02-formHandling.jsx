@@ -141,3 +141,32 @@ export function UserProfileForm () {
     </div>
   )
 }
+
+export function UserProfile () {
+  const [userData , setUserData] = useState({
+    name: "",
+    age: "",
+    city: ""
+  });
+  function handleChange (e) {
+    const {name , value} = e.target;
+
+    setUserData((prevData) => ({
+      ...prevData , [name] : value
+    }))
+  }
+  return (
+    <div>
+      <p>{userData.name}</p>
+      <p>{userData.age}</p>
+      <p>{userData.city}</p>
+      <input type="text" name="name" value={userData.name} onChange={handleChange}  placeholder="name"/>
+
+      <input type="number" name="age" value={userData.age} onChange={handleChange} placeholder="age"/>
+
+      <input type="text" name="city" value={userData.city} onChange={handleChange} placeholder="city"/>
+
+      <button onClick={() => setUserData({ name: "" , age: "" , city:"" })}>Clear All</button>
+    </div>
+  )
+}
