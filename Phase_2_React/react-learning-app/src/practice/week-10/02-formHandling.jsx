@@ -114,3 +114,30 @@ export function PasswordChecker () {
     </div>
   )
 }
+
+// ````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+export function UserProfileForm () {
+  const [formInfo , setFormInfo] = useState({
+    name: "",
+    city: ""
+  })
+
+  function handleChange(e) {
+    const {name , value} = e.target;
+
+    setFormInfo((prevData) => ({
+      ...prevData , 
+      [name]: value
+    }));
+  }
+
+  return (
+    <div>
+      <input type="text" name="name" value={formInfo.name} onChange={handleChange} placeholder="name" />
+      <input type="text" name="city" value={formInfo.city} onChange={handleChange} placeholder="city"/>
+      <button  onClick={() => setFormInfo({name: "" , city: ""})}>Clear All</button>
+      <h3>Welcome {formInfo.name} from {formInfo.city}</h3>
+    </div>
+  )
+}
