@@ -2,6 +2,8 @@ import {Counter , Counter2 ,SecretMessage , GreetingBox , ColorChanger , FixedCo
 
 import {NameInput , MultipleInputs ,TargerAlert , EmailInput , PasswordChecker ,  UserProfileForm , UserProfile} from "./practice/week-10/02-formHandling"
 
+import {LightSwitch, PasswordStrengthMeter, NotesList} from "./practice/week-10/pracWeek10"
+
 function App () {
   return (
     <div>
@@ -26,6 +28,9 @@ function App () {
       <PasswordChecker/>
       < UserProfileForm/>
       <UserProfile/>
+      <LightSwitch/>
+      <PasswordStrengthMeter/>
+      <NotesList/>
     </div>
   )
 }
