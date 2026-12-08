@@ -51,7 +51,7 @@ export function NotesList () {
   }
 
   function deleteNote (indexToRemove) {
-    setNotes(prevNotes => prevNotes.filter((note , index) => index !== indexToRemove));
+    setNotes(prevNotes => prevNotes.filter((_, index) => index !== indexToRemove));
   }
 
   return (
