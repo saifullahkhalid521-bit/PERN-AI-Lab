@@ -12,3 +12,30 @@ export function LightSwitch () {
     </div>
   )
 }
+
+export function PasswordStrengthMeter () {
+  const [password , setPassword] = useState("");
+
+  const strength =
+    password.length === 0 ? "Type something" :
+    password.length < 5 ? "Weak" :
+    password.length < 10 ? "Medium" : "Strong";
+
+  const strengthColor =
+    strength === "Weak" ? "red" :
+    strength === "Medium" ? "orange" :
+    strength === "Strong" ? "green" : "gray";
+
+  return (
+    <div>
+      <input
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="Enter password"
+      />
+      <p style={{ color: strengthColor }}>{strength}</p>
+      <button onClick={() => setPassword("")}>Clear</button>
+    </div>
+  )
+}
