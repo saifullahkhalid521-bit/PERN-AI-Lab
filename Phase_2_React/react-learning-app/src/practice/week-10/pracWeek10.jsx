@@ -76,3 +76,50 @@ export function NotesList () {
     </div>
   )
 }
+
+export function CharacterCounter () {
+  const MAX_CHARS = 100;
+  const [text , setText] = useState("");
+
+  const remaining = MAX_CHARS - text.length;
+
+  return (
+    <div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value.slice(0, MAX_CHARS))}
+        placeholder="Write something"
+        rows={3}
+      />
+      <p>{text.length} / {MAX_CHARS} characters</p>
+      <p>{remaining === 0 ? "Limit reached" : `${remaining} remaining`}</p>
+      <button onClick={() => setText("")}>Clear</button>
+    </div>
+  )
+}
+
+export function SearchFilter () {
+  const languages = ["JavaScript", "Python", "Rust", "Go", "TypeScript"];
+  const [query , setQuery] = useState("");
+
+  const results = languages.filter((language) =>
+    language.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div>
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search a language"
+      />
+      <p>Found: {results.length}</p>
+      <ul>
+        {results.map((language) => (
+          <li key={language}>{language}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
