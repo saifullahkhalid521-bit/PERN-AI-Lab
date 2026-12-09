@@ -97,3 +97,29 @@ export function CharacterCounter () {
     </div>
   )
 }
+
+export function SearchFilter () {
+  const languages = ["JavaScript", "Python", "Rust", "Go", "TypeScript"];
+  const [query , setQuery] = useState("");
+
+  const results = languages.filter((language) =>
+    language.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div>
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search a language"
+      />
+      <p>Found: {results.length}</p>
+      <ul>
+        {results.map((language) => (
+          <li key={language}>{language}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
