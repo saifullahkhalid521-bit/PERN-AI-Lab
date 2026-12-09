@@ -76,3 +76,24 @@ export function NotesList () {
     </div>
   )
 }
+
+export function CharacterCounter () {
+  const MAX_CHARS = 100;
+  const [text , setText] = useState("");
+
+  const remaining = MAX_CHARS - text.length;
+
+  return (
+    <div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value.slice(0, MAX_CHARS))}
+        placeholder="Write something"
+        rows={3}
+      />
+      <p>{text.length} / {MAX_CHARS} characters</p>
+      <p>{remaining === 0 ? "Limit reached" : `${remaining} remaining`}</p>
+      <button onClick={() => setText("")}>Clear</button>
+    </div>
+  )
+}
