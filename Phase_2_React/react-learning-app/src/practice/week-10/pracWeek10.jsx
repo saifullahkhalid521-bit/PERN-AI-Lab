@@ -98,6 +98,19 @@ export function CharacterCounter () {
   )
 }
 
+export function VisibilityToggle () {
+  const [isVisible , setIsVisible] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setIsVisible(prev => !prev)}>
+        {isVisible ? "Hide" : "Show"}
+      </button>
+      {isVisible && <p>Secret message: React is fun!</p>}
+    </div>
+  )
+}
+
 export function SearchFilter () {
   const languages = ["JavaScript", "Python", "Rust", "Go", "TypeScript"];
   const [query , setQuery] = useState("");
