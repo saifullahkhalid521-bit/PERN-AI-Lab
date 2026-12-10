@@ -98,6 +98,28 @@ export function CharacterCounter () {
   )
 }
 
+export function TabMenu () {
+  const tabs = ["Home", "Profile", "Settings"];
+  const [activeTab , setActiveTab] = useState("Home");
+
+  return (
+    <div>
+      <div>
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            style={{ fontWeight: tab === activeTab ? "bold" : "normal" }}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+      <p>You are on: {activeTab}</p>
+    </div>
+  )
+}
+
 export function VisibilityToggle () {
   const [isVisible , setIsVisible] = useState(false);
 
