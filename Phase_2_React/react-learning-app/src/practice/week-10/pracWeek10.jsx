@@ -98,6 +98,41 @@ export function CharacterCounter () {
   )
 }
 
+export function TabMenu () {
+  const tabs = ["Home", "Profile", "Settings"];
+  const [activeTab , setActiveTab] = useState("Home");
+
+  return (
+    <div>
+      <div>
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            style={{ fontWeight: tab === activeTab ? "bold" : "normal" }}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+      <p>You are on: {activeTab}</p>
+    </div>
+  )
+}
+
+export function VisibilityToggle () {
+  const [isVisible , setIsVisible] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setIsVisible(prev => !prev)}>
+        {isVisible ? "Hide" : "Show"}
+      </button>
+      {isVisible && <p>Secret message: React is fun!</p>}
+    </div>
+  )
+}
+
 export function SearchFilter () {
   const languages = ["JavaScript", "Python", "Rust", "Go", "TypeScript"];
   const [query , setQuery] = useState("");
