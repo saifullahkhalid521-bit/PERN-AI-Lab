@@ -239,3 +239,15 @@ export function StepCounter2 () {
     </div>
   )
 }
+
+
+export  function QuickNote() {
+  const [note , setNote] = useState("");
+  const [isPinned , setIsPinned] = useState(false);
+  return (
+    <div>
+      <input type="text"  value={note} onChange={(e) => setNote(e.target.value)} />
+      {note === "" ? <h2>Enter your note..</h2> : <h2>{note}</h2> }
+    </div>
+  );
+}
