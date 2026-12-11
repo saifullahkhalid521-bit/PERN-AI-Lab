@@ -225,3 +225,17 @@ export function TempConverter () {
     </div>
   )
 }
+
+
+// prac3
+
+export function StepCounter2 () {
+  const [count , setCount] = useState(0);
+
+  return (
+    <div>
+      <button onClick={() => setCount(prev => prev + 1)}>Add 1</button>
+      <h2>{count}</h2>
+    </div>
+  )
+}
