@@ -225,3 +225,29 @@ export function TempConverter () {
     </div>
   )
 }
+
+
+// prac3
+
+export function StepCounter2 () {
+  const [count , setCount] = useState(0);
+
+  return (
+    <div>
+      <button onClick={() => setCount(prev => prev + 1)}>Add 1</button>
+      <h2>{count}</h2>
+    </div>
+  )
+}
+
+
+export  function QuickNote() {
+  const [note , setNote] = useState("");
+  const [isPinned , setIsPinned] = useState(false);
+  return (
+    <div>
+      <input type="text"  value={note} onChange={(e) => setNote(e.target.value)} />
+      {note === "" ? <h2>Enter your note..</h2> : <h2>{note}</h2> }
+    </div>
+  );
+}
