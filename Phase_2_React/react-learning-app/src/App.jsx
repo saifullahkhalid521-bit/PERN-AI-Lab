@@ -4,6 +4,8 @@ import {NameInput , MultipleInputs ,TargerAlert , EmailInput , PasswordChecker ,
 
 import {LightSwitch, PasswordStrengthMeter, NotesList, TabMenu, VisibilityToggle} from "./practice/week-10/pracWeek10"
 
+import {MyForm , FormOne , NameSubmit , EmailSubmission , AgeSubmission , ContactForm} from "./practice/week-10/03-form_submission"
+
 function App () {
   return (
     <div>
@@ -21,6 +23,11 @@ function App () {
       <StepCounter/>
       <NotificationBell/>
       <TempConverter/>
+      <StepCounter2/>
+      <QuickNote/>
+
+    {/* useState. */}
+
       <NameInput/>
       <MultipleInputs/>
       <TargerAlert/>
@@ -28,13 +35,24 @@ function App () {
       <PasswordChecker/>
       < UserProfileForm/>
       <UserProfile/>
+
+    {/* formHandling */}
+
       <LightSwitch/>
       <PasswordStrengthMeter/>
       <NotesList/>
       <TabMenu/>
       <VisibilityToggle/>
-      <StepCounter2/>
-      <QuickNote/>
+
+    {/* pracWeek */}
+
+      <MyForm/>
+      <FormOne/>
+      <NameSubmit/>
+      <EmailSubmission/>
+      <AgeSubmission/>
+      <ContactForm/>
+    {/* form_submission */}
     </div>
   )
 }

@@ -87,7 +87,7 @@ export function TargerAlert () {
 
   return (
     <div>
-      <input type="text" value={target} onChange={(e) => setTarget(e.target.value)} />
+      <input type="text" value={target} name="price" onChange={(e) => setTarget(e.target.value)} />
       <h3>{target <= 0 ? "Enter a target price" : "Alert set at " +  target } </h3>
     </div>
   )
