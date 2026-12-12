@@ -142,3 +142,48 @@ export function ContactForm () {
     </form>
   )
 }
+
+// medium
+// Q1
+
+export function RegistrationForm () {
+  const [formData , setFormData] = useState({
+    fullName : "",
+    Email : "", 
+    password : ""
+  })
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    console.log(formData);
+  }
+
+  function handleChange(e){
+    const {name , value} = e.target;
+    
+    setFormData((prevData) => ({
+      ...prevData , [name] : value
+    }))
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+
+      <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="Full Name" />
+
+      <h3>{formData.fullName}</h3>
+      
+      <input type="email" name="Email" value={formData.Email} onChange={handleChange} placeholder="Email" />
+
+      {formData.Email.length > 0 && formData.Email.includes("@") ? <h3>your email : {formData.Email}</h3> : formData.Email.length > 0 && !formData.Email.includes("@") ? <h3>Invalid email</h3> : <h3>Enter your email</h3> }
+
+      <input type="password" name="password" value={formData.password} onChange={handleChange}  placeholder="Password"/>
+
+      {formData.password.length < 6 ? <h3>Enter password longer then 6 digits</h3> : <h3>password is : {formData.password}</h3> }
+
+      <button type="submit" onClick={() => setFormData({fullName: "" , Email: "" , password: ""})} >Submit</button>
+
+    </form>
+  )
+}
+
