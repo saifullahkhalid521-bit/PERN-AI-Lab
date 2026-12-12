@@ -96,3 +96,49 @@ export function AgeSubmission () {
     </form>
   )
 }
+
+// Q3
+export function ContactForm () {
+  const [formData , setFormData] = useState({
+    name: "",
+    email:"",
+    message:""
+  })
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    console.log(formData);
+  }
+
+  function handleChange (e) {
+    const {name , value} = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData , [name] : value
+    }))
+  }
+
+
+  return (
+    <form onSubmit={handleSubmit}>
+
+    <input type="text" value={formData.name}  name="name" onChange={handleChange} />
+   
+    <input type="email" value={formData.email}  name="email" onChange={handleChange} />
+
+    <input type="text" value={formData.message} name="message"  onChange={handleChange} />
+
+    <h4>name:{formData.name}</h4>
+    
+    {formData.email.includes("@") && formData.email.length > 0 ? <h4 style={{color:"green"}}>{formData.email}</h4> : !formData.email.includes("@") && formData.email.length > 0 ? <h4 style={{color: "orange"}}>{formData.email} : not a valid email</h4> : <h4>Enter your email</h4> }
+
+
+    <h5>Msg: {formData.message}</h5>
+
+    <button type="button" onClick={() => setFormData({name: "" , email: "" , message: ""})}>Reset</button>
+
+    <button type="submit">Submit</button>
+
+    </form>
+  )
+}
