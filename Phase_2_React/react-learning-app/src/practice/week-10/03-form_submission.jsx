@@ -54,3 +54,45 @@ export function NameSubmit () {
     </form>
   )
 }
+
+// level 1
+// Q1
+export function EmailSubmission (){
+  const [email , setEmail] = useState("");
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    console.log(email);
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+
+      {email.includes("@") && email.length > 0 ? <h4 style={{color:"green"}}>{email}</h4> : !email.includes("@") && email.length > 0 ? <h4 style={{color: "orange"}}>{email} : not a valid email</h4> : <h4>Enter your email</h4> }
+
+      <button type="button" onClick={()=> setEmail("")}>Reset</button>
+      <button type="submit">Submit</button>
+    </form>
+  )
+}
+
+// Q2
+
+export function AgeSubmission () {
+  const [age , setAge] = useState("");
+
+  function handlesubmit (e) {
+    e.preventDefault();
+    console.log("Age:" + age);
+  }
+
+  return(
+    <form onSubmit={handlesubmit}>
+      <input type="number" value={age} onChange={(e) => setAge(e.target.value)} />
+      <h4>your age is : {age}</h4>
+      <button type="button" onClick={() => setAge("")}>Reset</button>
+      <button type="submit">Submit</button>
+    </form>
+  )
+}

@@ -4,7 +4,7 @@ import {NameInput , MultipleInputs ,TargerAlert , EmailInput , PasswordChecker ,
 
 import {LightSwitch, PasswordStrengthMeter, NotesList, TabMenu, VisibilityToggle} from "./practice/week-10/pracWeek10"
 
-import {MyForm , FormOne , NameSubmit} from "./practice/week-10/03-form_submission"
+import {MyForm , FormOne , NameSubmit , EmailSubmission , AgeSubmission , ContactForm} from "./practice/week-10/03-form_submission"
 
 function App () {
   return (
@@ -49,7 +49,9 @@ function App () {
       <MyForm/>
       <FormOne/>
       <NameSubmit/>
-      
+      <EmailSubmission/>
+      <AgeSubmission/>
+      <ContactForm/>
     {/* form_submission */}
     </div>
   )
