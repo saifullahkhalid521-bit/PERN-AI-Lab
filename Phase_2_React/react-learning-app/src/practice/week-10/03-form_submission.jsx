@@ -187,3 +187,51 @@ export function RegistrationForm () {
   )
 }
 
+// Q2
+export function TodoForm() {
+  const [title , setTitle] = useState("");
+
+  const [todos ,setTodos] = useState([]);
+
+  function handleSubmit (e) {
+    e.preventDefault();
+
+    const newTodo = {
+      id: Date.now(),
+      title: title
+    };
+
+    setTodos((prevTodos) => [...prevTodos , newTodo]);
+
+    setTitle("");
+  }
+
+  function handleDelete(id) {
+    setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
+  }
+
+  return (
+    <div>
+      <h2>Todo App</h2>
+
+      <form onSubmit={handleSubmit}>
+        <input type="text" placeholder="Enter your todo"  value={title}
+        onChange={(e) => setTitle(e.target.value)} />
+
+        <button type="submit">Add Todo</button>
+      </form>
+
+      <ul>
+        {todos.map((todo) => (
+          <li key={todo.id}>
+            {todo.title}
+
+            <button onClick={() => handleDelete(todo.id)}>
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
