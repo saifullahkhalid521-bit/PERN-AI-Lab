@@ -1,13 +1,15 @@
-import {Counter , Counter2 ,SecretMessage , GreetingBox , ColorChanger , FixedCounter , DoubleCounter ,AgeCounter , ToggleTheme , ShoppingCart ,ScoreTracker , StepCounter , NotificationBell , TempConverter , StepCounter2 ,QuickNote} from "./practice/week-10/01useState"
+// import {Counter , Counter2 ,SecretMessage , GreetingBox , ColorChanger , FixedCounter , DoubleCounter ,AgeCounter , ToggleTheme , ShoppingCart ,ScoreTracker , StepCounter , NotificationBell , TempConverter , StepCounter2 ,QuickNote} from "./practice/week-10/01useState"
 
-import {NameInput , MultipleInputs ,TargerAlert , EmailInput , PasswordChecker ,  UserProfileForm , UserProfile} from "./practice/week-10/02-formHandling"
+// import {NameInput , MultipleInputs ,TargerAlert , EmailInput , PasswordChecker ,  UserProfileForm , UserProfile} from "./practice/week-10/02-formHandling"
 
-import {LightSwitch, PasswordStrengthMeter, NotesList, TabMenu, VisibilityToggle} from "./practice/week-10/pracWeek10"
+// import {LightSwitch, PasswordStrengthMeter, NotesList, TabMenu, VisibilityToggle} from "./practice/week-10/pracWeek10"
+
+import {MyForm} from "./practice/week-10/03-form_submission"
 
 function App () {
   return (
     <div>
-      <Counter/>
+      {/* <Counter/>
       <Counter2/>
       <SecretMessage/>
       <GreetingBox/>
@@ -21,20 +23,32 @@ function App () {
       <StepCounter/>
       <NotificationBell/>
       <TempConverter/>
-      <NameInput/>
+      <StepCounter2/>
+      <QuickNote/> */}
+
+    {/* useState. */}
+
+      {/* <NameInput/>
       <MultipleInputs/>
       <TargerAlert/>
       <EmailInput/>
       <PasswordChecker/>
       < UserProfileForm/>
-      <UserProfile/>
+      <UserProfile/> */}
+
+    {/* formHandling */}
+{/* 
       <LightSwitch/>
       <PasswordStrengthMeter/>
       <NotesList/>
       <TabMenu/>
-      <VisibilityToggle/>
-      <StepCounter2/>
-      <QuickNote/>
+      <VisibilityToggle/> */}
+
+    {/* pracWeek */}
+
+      <MyForm/>
+      
+    {/* form_submission */}
     </div>
   )
 }
