@@ -150,3 +150,46 @@ export function ValidatedLogin () {
     </form>
   )
 }
+
+export function SimpleAgeCheck () {
+  const [age , setAge] = useState("");
+  const [error , setError] = useState("");
+
+  function validateForm(){
+    if(!age.trim()){
+      return ("Age is required!");
+    }
+    else if (age < 18){
+      return ("You must be 18 or older.");
+    }
+    return "";
+  }
+
+  function handleSubmit (e) {
+    e.preventDefault();
+
+    const errorValidate = validateForm();
+
+    setError(errorValidate);
+
+    if(!errorValidate){
+      alert("Age verified successfully!");
+    }
+    console.log(age);
+  }
+  return (
+    <form onSubmit={handleSubmit}>
+
+      <input type="number" 
+      name="age" 
+      value={age} 
+      placeholder="Enter your age!" 
+      onChange={(e) => setAge(e.target.value)} />
+
+      {error && <p>{error}</p>}
+
+      <button type="submit">Varify</button>
+
+    </form>
+  )
+}
