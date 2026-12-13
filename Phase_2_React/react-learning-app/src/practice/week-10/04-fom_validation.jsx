@@ -1,0 +1,87 @@
+import { useState } from "react";
+
+export function RegistrationFrom () {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: ""
+  });
+
+  const [error , setError] = useState({});
+
+  function handleChange(e) {
+    const {name , value} = e.target ;
+
+    setFormData((preData) => ({
+      ...preData , [name] : value
+    }));
+  }
+
+  function validateForm() {
+    const newErrors = {};
+
+    if(!formData.name.trim()) {
+      newErrors.name = "Name is required";
+    }
+
+    if(!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Enter a valid email";
+    }
+
+    if (!formData.password) {
+      newErrors.password = "Password is requared";
+    }
+    else if (formData.password.length < 8) {
+      newErrors.password ="Minimum 8 charecters required";
+    }
+
+    if (!formData.confirmPassword) {
+      newErrors.confirmPassword = "Confirm your Password";
+    }
+    else if (formData.confirmPassword !== formData.password) {
+      newErrors.confirmPassword = "Passwords do not match";
+    }
+    
+    return newErrors;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const validationErrors = validateForm();
+
+    setError(validationErrors);
+
+    if (Object.keys(validationErrors).length === 0) {
+      alert("Registration Successful!");
+
+      console.log(formData);
+    }
+  }
+
+  return(
+    <form onSubmit={handleSubmit}>
+
+    <h2>Registration Form</h2>
+
+    <input type="text" name="name" placeholder="Enter your name" value={formData.name} onChange={handleChange} />
+    {error.name && <p>{error.name}</p>}
+
+    <input type="email" name="email" placeholder="Enter your email" value={formData.email} onChange={handleChange} />
+    {error.email && <p>{error.email}</p>}
+
+    <input type="password" name="password" value={formData.password} onChange={handleChange} placeholder="Enter password" />
+    {error.password && <p>{error.password} </p> }
+
+    <input type="password" name="confirmPassword" value={formData.confirmPassword} placeholder="Confirm password" onChange={handleChange} />
+    {error.confirmPassword && <p>{error.confirmPassword} </p> }
+
+    <button type="submit">Register</button>
+
+    </form>
+  )
+}
