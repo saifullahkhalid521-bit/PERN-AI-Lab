@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function RegistrationFrom () {
+export function RegistrationFormValidation () {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -82,6 +82,71 @@ export function RegistrationFrom () {
 
     <button type="submit">Register</button>
 
+    </form>
+  )
+}
+
+
+export function ValidatedLogin () {
+
+  const [formData , setFormData] = useState({
+    email: "",
+    password: "",
+  })
+
+  const [error , setError] = useState({});
+
+  function handleChange(e) {
+    const {name , value} = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData , [name] : value
+    }))
+  }
+
+  function validateForm() {
+    const newErrors = {};
+    if(!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Enter a valid email";
+    }
+
+    if(!formData.password) {
+      newErrors.password = "Enter password";
+    }
+    else if(formData.password.length < 8) {
+      newErrors.password = "password should be grater then 8 charecter";
+    }
+
+    return newErrors; 
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const validationErrors = validateForm();
+
+    setError(validationErrors);
+
+    if (Object.keys(validationErrors).length === 0) {
+      alert("Longin Successful!");
+
+      console.log(formData);
+    }
+  }
+
+  return(
+    <form onSubmit={handleSubmit}>
+
+      <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Enter your email" />
+      {error.email && <p>{error.email}</p> }
+
+      <input type="password" name="password" value={formData.password} onChange={handleChange} placeholder="Enter your Password" />
+      {error.password && <p>{error.password}</p> }
+
+      <button type="submit">Login</button>
     </form>
   )
 }
