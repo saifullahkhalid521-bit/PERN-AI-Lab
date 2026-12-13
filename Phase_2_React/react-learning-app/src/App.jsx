@@ -6,6 +6,8 @@ import {LightSwitch, PasswordStrengthMeter, NotesList, TabMenu, VisibilityToggle
 
 import {MyForm , FormOne , NameSubmit , EmailSubmission , AgeSubmission , ContactForm , RegistrationForm , TodoForm} from "./practice/week-10/03-form_submission"
 
+import {RegistrationFormValidation , ValidatedLogin , SimpleAgeCheck , UsernameCheck , PasswordMatch} from "./practice/week-10/04-fom_validation"
+
 function App () {
   return (
     <div>
@@ -54,7 +56,15 @@ function App () {
       <ContactForm/>
       <RegistrationForm/>
       <TodoForm/>
+
     {/* form_submission */}
+
+      <RegistrationFormValidation />
+      <ValidatedLogin/>
+      <SimpleAgeCheck/>
+      <UsernameCheck/>
+      <PasswordMatch/>
+      
     </div>
   )
 }
