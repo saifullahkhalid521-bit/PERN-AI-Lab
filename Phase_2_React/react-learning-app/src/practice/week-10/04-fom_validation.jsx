@@ -193,3 +193,40 @@ export function SimpleAgeCheck () {
     </form>
   )
 }
+
+
+export function UsernameCheck () {
+  const [username , setUsername] = useState("");
+  const [error , setError] = useState("");
+
+  function validateForm () {
+    if(!username.trim()){
+      return ("Username cannot be empty.");
+    }
+    else if (username.length < 4) {
+      return ("Username must be at least 4 characters");
+    }
+    return "" ;
+  }
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    
+    const errvalidation = validateForm();
+    setError(errvalidation);
+
+    if(!errvalidation) {
+      alert("Username is valid!");
+    }
+    console.log(username);
+  }
+
+  return(
+    <form onSubmit={handleSubmit}>
+      <input type="text" name="username" value={username} placeholder="Enter username!" onChange={(e) => setUsername(e.target.value)} />
+      {error && <p>{error}</p>}
+
+      <button type="submit">Varify</button>
+    </form>
+  )
+}
