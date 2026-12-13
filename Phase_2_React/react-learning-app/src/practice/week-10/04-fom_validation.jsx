@@ -206,6 +206,9 @@ export function UsernameCheck () {
     else if (username.length < 4) {
       return ("Username must be at least 4 characters");
     }
+    else if (username.includes(" ")){
+      return ("Empty space are not allowed");
+    }
     return "" ;
   }
 
@@ -227,6 +230,67 @@ export function UsernameCheck () {
       {error && <p>{error}</p>}
 
       <button type="submit">Varify</button>
+    </form>
+  )
+}
+
+export function PasswordMatch () {
+  const [formData , setFormData] = useState({
+    password: "",
+    confirmPassword: ""
+  })
+
+  const [error , setError] = useState({});
+
+  function validateForm () {
+    const newErr = {};
+
+    if (!formData.password){
+      newErr.password = "Enter password!";
+    }
+    else if (formData.password.length < 6){
+      newErr.password = "Password must be at least 6 characters";
+    }
+
+    if(!formData.confirmPassword) {
+      newErr.confirmPassword = "Confirm password!";
+    }
+    else if(formData.confirmPassword !== formData.password) {
+      newErr.confirmPassword = "Passwords do not match!"
+    }
+
+    return newErr ;
+  }
+
+  function handleChange(e) {
+    const {name , value} = e.target;
+
+    setFormData((perData) => ({
+      ...perData , [name] : value
+    }))
+  }
+
+  function handleSubmit (e) {
+    e.preventDefault();
+
+    const errorValidate = validateForm();
+    setError(errorValidate);
+
+    if(Object.keys(errorValidate).length === 0){
+      alert("Passwords matched? Signup successful.");
+    }
+    console.log(formData);
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="password" name="password" value={formData.password} placeholder="enter password" onChange={handleChange} />
+      {error.password && <p style={{ color: "red" }}>{error.password}</p> }
+
+      <input type="password" name="confirmPassword" value={formData.confirmPassword} placeholder="Confirm password" onChange={handleChange} />
+      {error.confirmPassword && <p style={{ color: "red" }}>{error.confirmPassword}</p> }
+
+      <button type="submit">Submit</button>
     </form>
   )
 }
