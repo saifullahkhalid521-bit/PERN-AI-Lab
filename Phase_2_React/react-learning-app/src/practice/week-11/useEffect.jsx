@@ -19,3 +19,26 @@ export function AutoCounter() {
     </div>
   );
 }
+
+// Updates the document title whenever the name changes, using useEffect
+export function TitleChanger() {
+  const [name, setName] = useState("Guest");
+
+  useEffect(() => {
+    document.title = `Hello, ${name}!`;
+  }, [name]);
+
+  return (
+    <div>
+      <h1>Title Changer</h1>
+      <p>Current name: {name}</p>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Type your name..."
+      />
+      <p>The browser tab title updates as you type.</p>
+    </div>
+  );
+}
