@@ -42,3 +42,89 @@ export function TitleChanger() {
     </div>
   );
 }
+
+export function Counter2() {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    document.title = `Count: ${count}`;
+  } , [count]);
+
+  return (
+    <div>
+      <h2>Count : {count}</h2>
+
+      <button onClick={() => setCount( count + 1)}>Increase</button>
+    </div>
+  )
+}
+
+export function Welcome () {
+  useEffect(() => {
+    console.log("Welcom Component Rendered")
+  })
+  return (
+    <h1>Welcome</h1>
+  )
+}
+
+export function AppMessage () {
+  const [count , setCount] = useState(0);
+  useEffect(() => {
+    console.log("Component Mounted")
+  } , []);
+  return(
+    <div>
+    <h1>{count}</h1>
+    <button onClick={() => setCount(prev => prev + 1)}>Plus 1</button>
+    </div>
+  )
+}
+
+export function UserTracker () {
+  const [name , setName] = useState("");
+
+  useEffect(() => {
+    console.log(`Name Updated: ${name}`);
+  } , [name]);
+
+  return (
+    <div>
+      <input type="text" value={name} name="name" placeholder="Enter your name" onChange={(e) => setName(e.target.value)} />
+      <h3>{name}</h3>
+    </div>
+  )
+}
+
+export function UserProfile () {
+  const [name , setName] = useState("");
+  const [age , setAge] = useState(0);
+
+  useEffect(() => {
+    console.log(`Name: ${name} , Age: ${age}`);
+  } , [name , age]);
+
+  return(
+    <div>
+      <input type="text" value={name} name="name" placeholder="Enter Name" onChange={(e) => setName(e.target.value)} />
+      <input type="number" value={age} name="Age" placeholder="Enter Age" onChange={(e) => setAge(e.target.value)} />
+      <h3>Your Name: {name} , Your Age : {age}</h3>
+    </div>
+  ) 
+}
+
+export function CounterTracker () {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    console.log(count);
+  }, [count])
+
+  return(
+    <div>
+    <h1>Tera Number hai {count} ye lala ❤️</h1>
+    <button onClick={() => setCount(prev => prev + 1)}>Increase</button>
+    <button onClick={() => setCount(prev => prev - 1)}>Decrease</button>
+    </div>
+  )
+}
