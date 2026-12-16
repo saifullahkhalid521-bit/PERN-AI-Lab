@@ -95,3 +95,36 @@ export function UserTracker () {
     </div>
   )
 }
+
+export function UserProfile () {
+  const [name , setName] = useState("");
+  const [age , setAge] = useState(0);
+
+  useEffect(() => {
+    console.log(`Name: ${name} , Age: ${age}`);
+  } , [name , age]);
+
+  return(
+    <div>
+      <input type="text" value={name} name="name" placeholder="Enter Name" onChange={(e) => setName(e.target.value)} />
+      <input type="number" value={age} name="Age" placeholder="Enter Age" onChange={(e) => setAge(e.target.value)} />
+      <h3>Your Name: {name} , Your Age : {age}</h3>
+    </div>
+  ) 
+}
+
+export function CounterTracker () {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    console.log(count);
+  }, [count])
+
+  return(
+    <div>
+    <h1>Tera Number hai {count} ye lala ❤️</h1>
+    <button onClick={() => setCount(prev => prev + 1)}>Increase</button>
+    <button onClick={() => setCount(prev => prev - 1)}>Decrease</button>
+    </div>
+  )
+}
