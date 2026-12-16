@@ -42,3 +42,19 @@ export function TitleChanger() {
     </div>
   );
 }
+
+export function Counter2() {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    document.title = `Count: ${count}`;
+  } , [count]);
+
+  return (
+    <div>
+      <h2>Count : {count}</h2>
+
+      <button onClick={() => setCount( count + 1)}>Increase</button>
+    </div>
+  )
+}
