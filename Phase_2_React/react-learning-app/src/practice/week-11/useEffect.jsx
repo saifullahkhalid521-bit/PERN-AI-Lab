@@ -58,3 +58,40 @@ export function Counter2() {
     </div>
   )
 }
+
+export function Welcome () {
+  useEffect(() => {
+    console.log("Welcom Component Rendered")
+  })
+  return (
+    <h1>Welcome</h1>
+  )
+}
+
+export function AppMessage () {
+  const [count , setCount] = useState(0);
+  useEffect(() => {
+    console.log("Component Mounted")
+  } , []);
+  return(
+    <div>
+    <h1>{count}</h1>
+    <button onClick={() => setCount(prev => prev + 1)}>Plus 1</button>
+    </div>
+  )
+}
+
+export function UserTracker () {
+  const [name , setName] = useState("");
+
+  useEffect(() => {
+    console.log(`Name Updated: ${name}`);
+  } , [name]);
+
+  return (
+    <div>
+      <input type="text" value={name} name="name" placeholder="Enter your name" onChange={(e) => setName(e.target.value)} />
+      <h3>{name}</h3>
+    </div>
+  )
+}
