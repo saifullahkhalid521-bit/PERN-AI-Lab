@@ -128,3 +128,20 @@ export function CounterTracker () {
     </div>
   )
 }
+
+// -------------------Dependencies---------------------
+
+function Counters () {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    console.log("Effect executed");
+  }, [count]);
+
+  return (
+    <button onClick={() => setCount(0)}>
+      Set Zero
+    </button>
+  );
+}
+
