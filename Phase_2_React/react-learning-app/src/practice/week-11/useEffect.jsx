@@ -194,3 +194,25 @@ export function ShoppingTracker () {
     </div>
   )
 }
+
+export function LoginTracker () {
+  const [username , setUsername] = useState("Guest");
+  const [isLoggedIn , setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    if(isLoggedIn){
+      console.log("Welcome  " + username);
+    }
+    else{
+      console.log("User is logged out");
+    }
+  }, [username , isLoggedIn])
+
+  return (
+    <div>
+      <input type="text" value={username} placeholder="Enter Username" onChange={(e) => setUsername(e.target.value)}/>
+
+      <button onClick={() => setIsLoggedIn(isLoggedIn === false ? true : false)}>logIn</button>
+    </div>
+  )
+}
