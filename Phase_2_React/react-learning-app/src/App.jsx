@@ -1,4 +1,4 @@
-import{AutoCounter , TitleChanger , Counter2 , Welcome , AppMessage ,UserTracker , UserProfile , CounterTracker , TemperatureTracker}from "./practice/week-11/useEffect"
+import{AutoCounter , TitleChanger , Counter2 , Welcome , AppMessage ,UserTracker , UserProfile , CounterTracker , TemperatureTracker , ShoppingTracker}from "./practice/week-11/useEffect"
 
 function App () {
   return (
@@ -12,6 +12,7 @@ function App () {
       <UserProfile/>
       <CounterTracker/>
       <TemperatureTracker/>
+      <ShoppingTracker/>
     </div>
   )
 }

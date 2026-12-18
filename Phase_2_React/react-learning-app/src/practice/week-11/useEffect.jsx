@@ -160,3 +160,37 @@ export function TemperatureTracker () {
     </div>
   )
 }
+
+export function ShoppingTracker () {
+  const [data , setData] = useState({
+    item : "Laptop",
+    price : 50000
+  })
+
+  useEffect(() => {
+    console.log(`Item : ${data.item} , Price : ${data.price}`);
+  } , [data.item , data.price]);
+
+
+    function handleChange(e){
+    const {name , value} = e.target;
+    
+    setData((prevData) => ({
+      ...prevData , [name] : value
+    }))
+  }
+
+  return(
+    <div>
+      <h3>{data.item} , {data.price}</h3>
+      <input type="text"  value={data.item} placeholder="Enter Item" name="item" onChange={handleChange}/>
+      
+      <input type="number"  value={data.price} placeholder="Enter Amount" name="price" onChange={handleChange}/>
+
+      <button onClick={() => setData(prevData => ({
+        ...prevData,
+        price: 60000
+      }))}>Set Price 60000</button>
+    </div>
+  )
+}
