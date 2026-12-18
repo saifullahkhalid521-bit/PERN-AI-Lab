@@ -128,3 +128,91 @@ export function CounterTracker () {
     </div>
   )
 }
+
+// -------------------Dependencies---------------------
+
+function Counters () {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    console.log("Effect executed");
+  }, [count]);
+
+  return (
+    <button onClick={() => setCount(0)}>
+      Set Zero
+    </button>
+  );
+}
+
+export function TemperatureTracker () {
+  const [temp , setTemp] = useState(25);
+  useEffect(() => {
+    console.log(`Current Temperature : ${temp}`);
+  } , [temp])
+
+  return(
+    <div>
+      <h2>{temp}</h2>
+      <button onClick={() => setTemp(prev => prev + 1)}>Increase</button>
+      <button onClick={() => setTemp(prev => prev - 1)}>Decrease</button>
+      <button onClick={() => setTemp(25)}>Reset</button>
+    </div>
+  )
+}
+
+export function ShoppingTracker () {
+  const [data , setData] = useState({
+    item : "Laptop",
+    price : 50000
+  })
+
+  useEffect(() => {
+    console.log(`Item : ${data.item} , Price : ${data.price}`);
+  } , [data.item , data.price]);
+
+
+    function handleChange(e){
+    const {name , value} = e.target;
+    
+    setData((prevData) => ({
+      ...prevData , [name] : value
+    }))
+  }
+
+  return(
+    <div>
+      <h3>{data.item} , {data.price}</h3>
+      <input type="text"  value={data.item} placeholder="Enter Item" name="item" onChange={handleChange}/>
+      
+      <input type="number"  value={data.price} placeholder="Enter Amount" name="price" onChange={handleChange}/>
+
+      <button onClick={() => setData(prevData => ({
+        ...prevData,
+        price: 60000
+      }))}>Set Price 60000</button>
+    </div>
+  )
+}
+
+export function LoginTracker () {
+  const [username , setUsername] = useState("Guest");
+  const [isLoggedIn , setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    if(isLoggedIn){
+      console.log("Welcome  " + username);
+    }
+    else{
+      console.log("User is logged out");
+    }
+  }, [username , isLoggedIn])
+
+  return (
+    <div>
+      <input type="text" value={username} placeholder="Enter Username" onChange={(e) => setUsername(e.target.value)}/>
+
+      <button onClick={() => setIsLoggedIn(isLoggedIn === false ? true : false)}>logIn</button>
+    </div>
+  )
+}
