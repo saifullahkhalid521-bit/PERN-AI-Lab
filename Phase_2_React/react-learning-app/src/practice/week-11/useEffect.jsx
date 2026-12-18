@@ -145,3 +145,18 @@ function Counters () {
   );
 }
 
+export function TemperatureTracker () {
+  const [temp , setTemp] = useState(25);
+  useEffect(() => {
+    console.log(`Current Temperature : ${temp}`);
+  } , [temp])
+
+  return(
+    <div>
+      <h2>{temp}</h2>
+      <button onClick={() => setTemp(prev => prev + 1)}>Increase</button>
+      <button onClick={() => setTemp(prev => prev - 1)}>Decrease</button>
+      <button onClick={() => setTemp(25)}>Reset</button>
+    </div>
+  )
+}
