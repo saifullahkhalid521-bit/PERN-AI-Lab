@@ -183,6 +183,52 @@ export function VisibilityToggle () {
   )
 }
 
+// Component 2: Sign-in form with useState and form submission
+export function SignInForm () {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    if (username.trim().length < 3) {
+      setError("Username must be at least 3 characters");
+      return;
+    }
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
+    setError("");
+    console.log("Signed in:", username);
+    alert(`Welcome back, ${username}!`);
+    setUsername("");
+    setPassword("");
+  }
+
+  return (
+    <div>
+      <h3>Sign In</h3>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Username"
+        />
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+        />
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+  );
+}
+
 export function SearchFilter () {
   const languages = ["JavaScript", "Python", "Rust", "Go", "TypeScript"];
   const [query , setQuery] = useState("");
