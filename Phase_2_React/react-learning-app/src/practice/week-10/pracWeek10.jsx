@@ -1,5 +1,55 @@
 import { useState } from "react";
 
+// Component 1: Contact Form with form submission
+export function ContactForm () {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    if (formData.name.trim() && formData.email.trim() && formData.message.trim()) {
+      setSubmitted(true);
+      console.log("Form submitted:", formData);
+    }
+  }
+
+  return (
+    <div>
+      <h3>Contact Form</h3>
+      {submitted && <p style={{ color: "green" }}>Message sent successfully!</p>}
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label>Name:</label>
+          <input
+            type="text"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            required
+          />
+        </div>
+        <div>
+          <label>Email:</label>
+          <input
+            type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            required
+          />
+        </div>
+        <div>
+          <label>Message:</label>
+          <textarea
+            value={formData.message}
+            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+            required
+          />
+        </div>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  );
+}
+
 export function LightSwitch () {
   const [isOn , setIsOn] = useState(false);
 
@@ -98,6 +148,36 @@ export function CharacterCounter () {
   )
 }
 
+// Component 3: Counter form with useState and form submission
+export function CounterForm () {
+  const [count, setCount] = useState(0);
+
+  function handleIncrement () {
+    setCount(prev => prev + 1);
+  }
+
+  function handleDecrement () {
+    setCount(prev => prev - 1);
+  }
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    alert(`Current counter value: ${count}`);
+  }
+
+  return (
+    <div>
+      <h3>Counter</h3>
+      <p>Count: {count}</p>
+      <form onSubmit={handleSubmit}>
+        <button type="button" onClick={handleDecrement}>-</button>
+        <button type="button" onClick={handleIncrement}>+</button>
+        <button type="submit">Submit Count</button>
+      </form>
+    </div>
+  );
+}
+
 export function TabMenu () {
   const tabs = ["Home", "Profile", "Settings"];
   const [activeTab , setActiveTab] = useState("Home");
@@ -131,6 +211,52 @@ export function VisibilityToggle () {
       {isVisible && <p>Secret message: React is fun!</p>}
     </div>
   )
+}
+
+// Component 2: Sign-in form with useState and form submission
+export function SignInForm () {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    if (username.trim().length < 3) {
+      setError("Username must be at least 3 characters");
+      return;
+    }
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
+    setError("");
+    console.log("Signed in:", username);
+    alert(`Welcome back, ${username}!`);
+    setUsername("");
+    setPassword("");
+  }
+
+  return (
+    <div>
+      <h3>Sign In</h3>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Username"
+        />
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+        />
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+  );
 }
 
 export function SearchFilter () {
