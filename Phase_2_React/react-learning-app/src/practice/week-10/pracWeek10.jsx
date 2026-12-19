@@ -1,5 +1,55 @@
 import { useState } from "react";
 
+// Component 1: Contact Form with form submission
+export function ContactForm () {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    if (formData.name.trim() && formData.email.trim() && formData.message.trim()) {
+      setSubmitted(true);
+      console.log("Form submitted:", formData);
+    }
+  }
+
+  return (
+    <div>
+      <h3>Contact Form</h3>
+      {submitted && <p style={{ color: "green" }}>Message sent successfully!</p>}
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label>Name:</label>
+          <input
+            type="text"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            required
+          />
+        </div>
+        <div>
+          <label>Email:</label>
+          <input
+            type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            required
+          />
+        </div>
+        <div>
+          <label>Message:</label>
+          <textarea
+            value={formData.message}
+            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+            required
+          />
+        </div>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  );
+}
+
 export function LightSwitch () {
   const [isOn , setIsOn] = useState(false);
 
