@@ -148,6 +148,36 @@ export function CharacterCounter () {
   )
 }
 
+// Component 3: Counter form with useState and form submission
+export function CounterForm () {
+  const [count, setCount] = useState(0);
+
+  function handleIncrement () {
+    setCount(prev => prev + 1);
+  }
+
+  function handleDecrement () {
+    setCount(prev => prev - 1);
+  }
+
+  function handleSubmit (e) {
+    e.preventDefault();
+    alert(`Current counter value: ${count}`);
+  }
+
+  return (
+    <div>
+      <h3>Counter</h3>
+      <p>Count: {count}</p>
+      <form onSubmit={handleSubmit}>
+        <button type="button" onClick={handleDecrement}>-</button>
+        <button type="button" onClick={handleIncrement}>+</button>
+        <button type="submit">Submit Count</button>
+      </form>
+    </div>
+  );
+}
+
 export function TabMenu () {
   const tabs = ["Home", "Profile", "Settings"];
   const [activeTab , setActiveTab] = useState("Home");
