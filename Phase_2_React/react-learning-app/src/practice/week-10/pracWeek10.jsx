@@ -284,3 +284,63 @@ export function SearchFilter () {
     </div>
   )
 }
+
+// Component 1: Temperature Converter with controlled number input
+export function TempConverter () {
+  const [celsius, setCelsius] = useState("");
+
+  const fahrenheit = celsius === "" ? "" : (parseFloat(celsius) * 9 / 5 + 32).toFixed(1);
+
+  return (
+    <div>
+      <h3>Temperature Converter</h3>
+      <input
+        type="number"
+        value={celsius}
+        onChange={(e) => setCelsius(e.target.value)}
+        placeholder="Celsius"
+      />
+      <p>Fahrenheit: {fahrenheit}</p>
+    </div>
+  );
+}
+
+// Component 2: Star Rating with useState
+export function StarRating () {
+  const [rating, setRating] = useState(0);
+
+  return (
+    <div>
+      <h3>Star Rating</h3>
+      {[1, 2, 3, 4, 5].map((star) => (
+        <button
+          key={star}
+          onClick={() => setRating(star)}
+          style={{ color: star <= rating ? "gold" : "gray" }}
+        >
+          ★
+        </button>
+      ))}
+      <p>You rated: {rating} / 5</p>
+    </div>
+  );
+}
+
+// Component 3: Color Picker with select and reset button
+export function ColorPicker () {
+  const colors = ["red", "green", "blue", "orange", "purple"];
+  const [color, setColor] = useState(colors[0]);
+
+  return (
+    <div>
+      <h3>Color Picker</h3>
+      <select value={color} onChange={(e) => setColor(e.target.value)}>
+        {colors.map((option) => (
+          <option key={option} value={option}>{option}</option>
+        ))}
+      </select>
+      <p style={{ color }}>Selected: {color}</p>
+      <button onClick={() => setColor(colors[0])}>Reset</button>
+    </div>
+  );
+}
