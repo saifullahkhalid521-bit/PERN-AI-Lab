@@ -325,3 +325,22 @@ export function StarRating () {
     </div>
   );
 }
+
+// Component 3: Color Picker with select and reset button
+export function ColorPicker () {
+  const colors = ["red", "green", "blue", "orange", "purple"];
+  const [color, setColor] = useState(colors[0]);
+
+  return (
+    <div>
+      <h3>Color Picker</h3>
+      <select value={color} onChange={(e) => setColor(e.target.value)}>
+        {colors.map((option) => (
+          <option key={option} value={option}>{option}</option>
+        ))}
+      </select>
+      <p style={{ color }}>Selected: {color}</p>
+      <button onClick={() => setColor(colors[0])}>Reset</button>
+    </div>
+  );
+}
