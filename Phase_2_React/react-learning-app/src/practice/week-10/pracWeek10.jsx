@@ -284,3 +284,23 @@ export function SearchFilter () {
     </div>
   )
 }
+
+// Component 1: Temperature Converter with controlled number input
+export function TempConverter () {
+  const [celsius, setCelsius] = useState("");
+
+  const fahrenheit = celsius === "" ? "" : (parseFloat(celsius) * 9 / 5 + 32).toFixed(1);
+
+  return (
+    <div>
+      <h3>Temperature Converter</h3>
+      <input
+        type="number"
+        value={celsius}
+        onChange={(e) => setCelsius(e.target.value)}
+        placeholder="Celsius"
+      />
+      <p>Fahrenheit: {fahrenheit}</p>
+    </div>
+  );
+}
