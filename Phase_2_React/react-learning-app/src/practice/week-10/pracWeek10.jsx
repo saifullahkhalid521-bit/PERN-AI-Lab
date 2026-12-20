@@ -304,3 +304,24 @@ export function TempConverter () {
     </div>
   );
 }
+
+// Component 2: Star Rating with useState
+export function StarRating () {
+  const [rating, setRating] = useState(0);
+
+  return (
+    <div>
+      <h3>Star Rating</h3>
+      {[1, 2, 3, 4, 5].map((star) => (
+        <button
+          key={star}
+          onClick={() => setRating(star)}
+          style={{ color: star <= rating ? "gold" : "gray" }}
+        >
+          ★
+        </button>
+      ))}
+      <p>You rated: {rating} / 5</p>
+    </div>
+  );
+}
