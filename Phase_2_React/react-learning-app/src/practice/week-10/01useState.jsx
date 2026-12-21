@@ -251,3 +251,42 @@ export  function QuickNote() {
     </div>
   );
 }
+
+
+// prac4
+
+export function LikeButton () {
+  const [likes , setLikes] = useState(0);
+  const [isLiked , setIsLiked] = useState(false);
+
+  function handleLike () {
+    setLikes(prev => isLiked ? prev - 1 : prev + 1);
+    setIsLiked(prev => !prev);
+  }
+
+  return (
+    <div>
+      <button onClick={handleLike}>{isLiked ? "Unlike ❤️" : "Like 🤍"}</button>
+      <h2>{likes} likes</h2>
+    </div>
+  );
+}
+
+export function PasswordToggle () {
+  const [password , setPassword] = useState("");
+  const [showPassword , setShowPassword] = useState(false);
+
+  return (
+    <div>
+      <input
+        type={showPassword ? "text" : "password"}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="Enter password"
+      />
+      <button onClick={() => setShowPassword(prev => !prev)}>
+        {showPassword ? "Hide" : "Show"}
+      </button>
+    </div>
+  );
+}
