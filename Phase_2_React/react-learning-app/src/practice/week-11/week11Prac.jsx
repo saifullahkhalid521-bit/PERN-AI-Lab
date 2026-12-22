@@ -44,3 +44,53 @@ export function ColorChangerPR () {
   )
 
 }
+
+//Dependency Array Practice
+
+export function NoDependencyTracker () {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    console.log(`Component Rendered`);
+  })
+
+  return(
+    <div>
+      <h3>{count}</h3>
+      <button onClick={() => setCount(prev => prev + 1)}> Increase by 1</button>
+    </div>
+  )
+}
+
+
+export function MountTracker () {
+  const [name , setName] = useState("Guest");
+
+  useEffect(() => {
+    console.log("Component Mounted");
+  } , []);
+
+  return (
+    <div>
+      <h3>Name : {name}</h3>
+      <input type="text" name="name" placeholder="Enter Name" value={name} onChange={(e) => setName(e.target.value)} />
+    </div>
+  )
+}
+
+export function UserProfileTrackerPR () {
+  const [name , setName] = useState("Guest");
+  const [age , setAge] = useState(18);
+
+  useEffect(() => {
+    console.log(`Name : ${name} & Age : ${age}`)
+  }, [name , age]);
+
+  return (
+    <div>
+      <h3>Welcome : {name} Your age is : {age}</h3>
+      <input type="text" value={name} placeholder="Enter Name" name="name" onChange={(e) => setName(e.target.value)}/>
+      <button onClick={() => setAge(prev => prev + 1)}>Increase age by 1</button>
+    </div>
+  )
+}

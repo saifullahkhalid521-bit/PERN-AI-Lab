@@ -1,6 +1,6 @@
 import{AutoCounter , TitleChanger , Counter2 , Welcome , AppMessage ,UserTracker , UserProfile , CounterTracker , TemperatureTracker , ShoppingTracker , LoginTracker}from "./practice/week-11/useEffect"
 
-import {CounterTrackerPR , NameTrackerPR , ColorChangerPR} from "./practice/week-11/week11Prac"
+import {CounterTrackerPR , NameTrackerPR , ColorChangerPR , NoDependencyTracker , MountTracker , UserProfileTrackerPR} from "./practice/week-11/week11Prac"
 
 function App () {
   return (
@@ -22,6 +22,9 @@ function App () {
       <CounterTrackerPR/>
       <NameTrackerPR/>
       <ColorChangerPR/>
+      <NoDependencyTracker/>
+      <MountTracker/>
+      <UserProfileTrackerPR/>
     </div>
   )
 }
