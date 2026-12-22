@@ -1,0 +1,125 @@
+import { useState , useEffect } from "react";
+
+export function CounterTrackerPR () {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    console.log(`Current count ${count}`)
+  } , [count]);
+
+  return (
+    <div>
+      <h3>Number of Count: {count}</h3>
+      <button onClick={() => setCount(prev => prev + 1)}>Increase by One</button>
+    </div>
+  )
+}
+
+
+export function NameTrackerPR () {
+  const [name , setName] = useState("Guest");
+
+  useEffect(() => {
+    console.log(`Welcome ${name}`)
+  }, [name]);
+
+  return(
+    <div>
+      <h3>{name}</h3>
+      <input type="text" value={name} placeholder="Enter Name" name="name" onChange={(e) => setName(e.target.value)} />
+    </div>
+  )
+}
+
+
+export function ColorChangerPR () {
+  const [color , setColor] = useState("red");
+
+  useEffect(() => {
+    console.log(`Your colour is ${color}`);
+  } , [color]);
+
+  return (
+      <button style={{backgroundColor:color , color : "white" , border: "none"}} onClick={() => color === "red" ? setColor("blue") : setColor("red")}>Change BG colour</button>
+  )
+
+}
+
+//Dependency Array Practice
+
+export function NoDependencyTracker () {
+  const [count , setCount] = useState(0);
+
+  useEffect(() => {
+    console.log(`Component Rendered`);
+  })
+
+  return(
+    <div>
+      <h3>{count}</h3>
+      <button onClick={() => setCount(prev => prev + 1)}> Increase by 1</button>
+    </div>
+  )
+}
+
+
+export function MountTracker () {
+  const [name , setName] = useState("Guest");
+
+  useEffect(() => {
+    console.log("Component Mounted");
+  } , []);
+
+  return (
+    <div>
+      <h3>Name : {name}</h3>
+      <input type="text" name="name" placeholder="Enter Name" value={name} onChange={(e) => setName(e.target.value)} />
+    </div>
+  )
+}
+
+export function UserProfileTrackerPR () {
+  const [name , setName] = useState("Guest");
+  const [age , setAge] = useState(18);
+
+  useEffect(() => {
+    console.log(`Name : ${name} & Age : ${age}`)
+  }, [name , age]);
+
+  return (
+    <div>
+      <h3>Welcome : {name} Your age is : {age}</h3>
+      <input type="text" value={name} placeholder="Enter Name" name="name" onChange={(e) => setName(e.target.value)}/>
+      <button onClick={() => setAge(prev => prev + 1)}>Increase age by 1</button>
+    </div>
+  )
+}
+
+export function UserActivityTracker () {
+  const [name , setName] = useState("Guest");
+  const [count , setCount] = useState(0);
+  const [status , setStatus] = useState("Offline");
+
+  useEffect(() => {
+    console.log("Component Rendered");
+  });
+
+  useEffect(() => {
+    console.log("Activity Tracker Started");
+  }, []);
+
+  useEffect(() => {
+    console.log(`Name is ${name} with Status : ${status}`)
+  }, [name , status]);
+
+  return (
+    <div>
+      <h3>User name : {name} , status : {status} , No. count {count}</h3>
+      <input type="text" value={name} placeholder="Enter Name" name="name" onChange={(e) => setName(e.target.value)}/>
+
+      <button style={{backgroundColor:"blue"}} onClick={() => setCount(prev => prev + 1)}> Count +1</button>
+
+      <button onClick={() => setStatus(prev => prev === "Offline" ? "Online" : "Offline")}>Change Status</button>
+    </div>
+  )
+}
