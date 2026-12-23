@@ -95,6 +95,31 @@ export function UserProfileTrackerPR () {
   )
 }
 
+//Cleanup Practice
+
+export function TimerCleanupPR () {
+  const [seconds , setSeconds] = useState(0);
+
+  useEffect(() => {
+    console.log("Timer Started");
+
+    const timerId = setInterval(() => {
+      setSeconds(prev => prev + 1);
+    } , 1000);
+
+    return () => {
+      console.log("Timer Cleaned up");
+      clearInterval(timerId);
+    }
+  }, []);
+
+  return (
+    <div>
+      <h3>Timer running for : {seconds} seconds</h3>
+    </div>
+  )
+}
+
 export function UserActivityTracker () {
   const [name , setName] = useState("Guest");
   const [count , setCount] = useState(0);
@@ -120,6 +145,32 @@ export function UserActivityTracker () {
       <button style={{backgroundColor:"blue"}} onClick={() => setCount(prev => prev + 1)}> Count +1</button>
 
       <button onClick={() => setStatus(prev => prev === "Offline" ? "Online" : "Offline")}>Change Status</button>
+    </div>
+  )
+}
+
+// Event Listener Cleanup Practice
+
+export function WindowSizeTrackerPR () {
+  const [width , setWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    console.log("Window resize listener attached");
+
+    const handleResize = () => setWidth(window.innerWidth);
+
+    window.addEventListener("resize" , handleResize);
+
+    return () => {
+      console.log("Window resize listener removed");
+      window.removeEventListener("resize" , handleResize);
+    }
+  }, []);
+
+  return (
+    <div>
+      <h3>Window Width : {width}px</h3>
+      <p>Resize the browser window to see the width update</p>
     </div>
   )
 }
