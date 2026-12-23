@@ -95,6 +95,31 @@ export function UserProfileTrackerPR () {
   )
 }
 
+//Cleanup Practice
+
+export function TimerCleanupPR () {
+  const [seconds , setSeconds] = useState(0);
+
+  useEffect(() => {
+    console.log("Timer Started");
+
+    const timerId = setInterval(() => {
+      setSeconds(prev => prev + 1);
+    } , 1000);
+
+    return () => {
+      console.log("Timer Cleaned up");
+      clearInterval(timerId);
+    }
+  }, []);
+
+  return (
+    <div>
+      <h3>Timer running for : {seconds} seconds</h3>
+    </div>
+  )
+}
+
 export function UserActivityTracker () {
   const [name , setName] = useState("Guest");
   const [count , setCount] = useState(0);
