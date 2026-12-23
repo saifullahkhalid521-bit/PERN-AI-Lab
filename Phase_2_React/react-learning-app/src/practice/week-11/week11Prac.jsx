@@ -148,3 +148,29 @@ export function UserActivityTracker () {
     </div>
   )
 }
+
+// Event Listener Cleanup Practice
+
+export function WindowSizeTrackerPR () {
+  const [width , setWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    console.log("Window resize listener attached");
+
+    const handleResize = () => setWidth(window.innerWidth);
+
+    window.addEventListener("resize" , handleResize);
+
+    return () => {
+      console.log("Window resize listener removed");
+      window.removeEventListener("resize" , handleResize);
+    }
+  }, []);
+
+  return (
+    <div>
+      <h3>Window Width : {width}px</h3>
+      <p>Resize the browser window to see the width update</p>
+    </div>
+  )
+}
