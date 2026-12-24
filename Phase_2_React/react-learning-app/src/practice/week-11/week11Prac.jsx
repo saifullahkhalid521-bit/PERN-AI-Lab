@@ -174,3 +174,17 @@ export function WindowSizeTrackerPR () {
     </div>
   )
 }
+export function ToggleSwitchPR() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    console.log(`Toggle is ${on}`);
+  }, [on]);
+
+  return (
+    <div>
+      <h3>Toggle is {on ? "On" : "Off"}</h3>
+      <button onClick={() => setOn(prev => !prev)}>Toggle</button>
+    </div>
+  );
+}
+
