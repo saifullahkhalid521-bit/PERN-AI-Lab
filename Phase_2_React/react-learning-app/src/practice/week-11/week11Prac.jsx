@@ -188,3 +188,18 @@ export function ToggleSwitchPR() {
   );
 }
 
+
+export function ThemeTogglePR () {
+  const [theme , setTheme] = useState("light");
+
+  useEffect(() => {
+    console.log(`Theme set to ${theme}`)
+  } , [theme]);
+
+  return (
+    <div>
+      <h3>Theme is {theme}</h3>
+      <button onClick={() => setTheme(prev => prev === "light" ? "dark" : "light")}>Toggle Theme</button>
+    </div>
+  )
+}
