@@ -174,3 +174,32 @@ export function WindowSizeTrackerPR () {
     </div>
   )
 }
+export function ToggleSwitchPR() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    console.log(`Toggle is ${on}`);
+  }, [on]);
+
+  return (
+    <div>
+      <h3>Toggle is {on ? "On" : "Off"}</h3>
+      <button onClick={() => setOn(prev => !prev)}>Toggle</button>
+    </div>
+  );
+}
+
+
+export function ThemeTogglePR () {
+  const [theme , setTheme] = useState("light");
+
+  useEffect(() => {
+    console.log(`Theme set to ${theme}`)
+  } , [theme]);
+
+  return (
+    <div>
+      <h3>Theme is {theme}</h3>
+      <button onClick={() => setTheme(prev => prev === "light" ? "dark" : "light")}>Toggle Theme</button>
+    </div>
+  )
+}
