@@ -1,7 +1,5 @@
 import { useState , useEffect } from "react";
 
-
-
 export function Parent() {
   const [show, setShow] = useState(true);
 
@@ -83,4 +81,58 @@ function Mousechild () {
 
   }, []);
   return <h2>Mouse Tracker</h2>
+}
+
+export function Timer () {
+  useEffect(() => {
+    const timer = setInterval(() => {
+      console.log("Timer Running");
+    },1000);
+
+    return () => {
+      clearInterval(timer);
+      console.log("Timer Stopped");
+    }
+  } , [])
+
+  return (
+    <h2>Timer Component</h2>
+  );
+}
+
+export function TimeoutTracker () {
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      console.log("Hello React! after 5 secound.");
+    }, 5000);
+
+    return () => {
+      clearTimeout(timeout);
+      console.log("Timeout Cancelled");
+    }
+  } , [])
+
+  return (
+    <h2>TimeOut Tracker</h2>
+  )
+}
+
+export function ScrollTracker () {
+  
+  useEffect(() => {
+
+    function handleScroll () {
+      console.log('Page Scrolled!');
+    }
+
+    window.addEventListener('scroll' , handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll' , handleScroll);
+    }
+  } , []);
+
+  return (
+    <h2>Scroll Tracker</h2>
+  )
 }
