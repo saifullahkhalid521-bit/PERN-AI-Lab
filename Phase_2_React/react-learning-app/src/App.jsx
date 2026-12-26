@@ -2,6 +2,8 @@ import{AutoCounter , TitleChanger , Counter2 , Welcome , AppMessage ,UserTracker
 
 import {CounterTrackerPR , NameTrackerPR , ColorChangerPR , NoDependencyTracker , MountTracker , UserProfileTrackerPR , UserActivityTracker , TimerCleanupPR , WindowSizeTrackerPR} from "./practice/week-11/week11Prac"
 
+import {Parent} from "./practice/week-11/cleanupFnc"
+
 function App () {
   return (
     <div>
@@ -28,6 +30,10 @@ function App () {
       <UserActivityTracker/>
       <TimerCleanupPR/>
       <WindowSizeTrackerPR/>
+
+      {/* CleanupFunc */}
+
+      <Parent/>
     </div>
   )
 }
