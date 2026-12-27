@@ -136,3 +136,51 @@ export function ScrollTracker () {
     <h2>Scroll Tracker</h2>
   )
 }
+
+export function NameTracker () {
+  const [name , setName] = useState("Guest");
+
+  useEffect(() => {
+    console.log(name);
+
+    return () => {
+      console.log("Previous name cleanup");
+    }
+  } , [name]);
+
+  return (
+    <div>
+      <input type="text" value={name} name="name" placeholder="Enter name" onChange={(e) => setName(e.target.value)} />
+      <h2>{name}</h2>
+    </div>
+  )
+}
+
+export function ParentCom () {
+  const [show , setShow] = useState(true);
+
+  return (
+    <>
+    <button onClick={() => setShow(!show)}>show ChildCompo</button>
+    {show && <ChildCom/> }
+    </>
+  )
+}
+
+function ChildCom () {
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      console.log("Child Timer Running");
+    }, 1000)
+
+    return () => {
+      clearInterval(timer);
+      console.log('Child Timer Stopped');
+    }
+  }, [])
+   
+  return (
+    <h2>Child Component</h2>
+  )
+}
