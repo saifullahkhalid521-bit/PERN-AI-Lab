@@ -136,3 +136,22 @@ export function ScrollTracker () {
     <h2>Scroll Tracker</h2>
   )
 }
+
+export function NameTracker () {
+  const [name , setName] = useState("Guest");
+
+  useEffect(() => {
+    console.log(name);
+
+    return () => {
+      console.log("Previous name cleanup");
+    }
+  } , [name]);
+
+  return (
+    <div>
+      <input type="text" value={name} name="name" placeholder="Enter name" onChange={(e) => setName(e.target.value)} />
+      <h2>{name}</h2>
+    </div>
+  )
+}

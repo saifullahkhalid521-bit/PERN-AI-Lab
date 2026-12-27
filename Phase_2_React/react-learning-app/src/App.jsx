@@ -2,7 +2,7 @@ import{AutoCounter , TitleChanger , Counter2 , Welcome , AppMessage ,UserTracker
 
 import {CounterTrackerPR , NameTrackerPR , ColorChangerPR , NoDependencyTracker , MountTracker , UserProfileTrackerPR , UserActivityTracker , TimerCleanupPR , WindowSizeTrackerPR} from "./practice/week-11/week11Prac"
 
-import {Parent , Parent1 , MouseTracker , TimeoutTracker , ScrollTracker} from "./practice/week-11/cleanupFnc"
+import {Parent , Parent1 , MouseTracker , TimeoutTracker , ScrollTracker , NameTracker} from "./practice/week-11/cleanupFnc"
 
 function App () {
   return (
@@ -27,17 +27,18 @@ function App () {
       <NoDependencyTracker/>
       <MountTracker/>
       <UserProfileTrackerPR/>
-      <UserActivityTracker/>
-      <TimerCleanupPR/>
+      {/* <UserActivityTracker/> */}
+      {/* <TimerCleanupPR/> */}
       <WindowSizeTrackerPR/>
 
       {/* CleanupFunc */}
 
       <Parent/>
       <Parent1/>
-      <MouseTracker/>
-      <TimeoutTracker/>
-      <ScrollTracker/>
+      {/* <MouseTracker/> */}
+      {/* <TimeoutTracker/> */}
+      {/* <ScrollTracker/> */}
+      <NameTracker/>
     </div>
   )
 }
