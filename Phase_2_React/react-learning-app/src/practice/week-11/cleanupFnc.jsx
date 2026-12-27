@@ -155,3 +155,32 @@ export function NameTracker () {
     </div>
   )
 }
+
+export function ParentCom () {
+  const [show , setShow] = useState(true);
+
+  return (
+    <>
+    <button onClick={() => setShow(!show)}>show ChildCompo</button>
+    {show && <ChildCom/> }
+    </>
+  )
+}
+
+function ChildCom () {
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      console.log("Child Timer Running");
+    }, 1000)
+
+    return () => {
+      clearInterval(timer);
+      console.log('Child Timer Stopped');
+    }
+  }, [])
+   
+  return (
+    <h2>Child Component</h2>
+  )
+}
