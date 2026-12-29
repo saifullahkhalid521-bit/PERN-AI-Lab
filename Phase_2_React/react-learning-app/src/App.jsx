@@ -4,6 +4,8 @@ import {CounterTrackerPR , NameTrackerPR , ColorChangerPR , NoDependencyTracker 
 
 import {Parent , Parent1 , MouseTracker , TimeoutTracker , ScrollTracker , NameTracker , ParentCom} from "./practice/week-11/cleanupFnc"
 
+import {FetchUsers , UsersRender} from "./practice/week-11/apiDataFetch"
+
 function App () {
   return (
     <div>
@@ -21,15 +23,15 @@ function App () {
 
       {/* Practice code */}
 
-      <CounterTrackerPR/>
-      <NameTrackerPR/>
-      <ColorChangerPR/>
-      <NoDependencyTracker/>
-      <MountTracker/>
-      <UserProfileTrackerPR/>
+      {/* <CounterTrackerPR/> */}
+      {/* <NameTrackerPR/> */}
+      {/* <ColorChangerPR/> */}
+      {/* <NoDependencyTracker/> */}
+      {/* <MountTracker/> */}
+      {/* <UserProfileTrackerPR/> */}
       {/* <UserActivityTracker/> */}
       {/* <TimerCleanupPR/> */}
-      <WindowSizeTrackerPR/>
+      {/* <WindowSizeTrackerPR/> */}
 
       {/* CleanupFunc */}
 
@@ -38,8 +40,13 @@ function App () {
       {/* <MouseTracker/> */}
       {/* <TimeoutTracker/> */}
       {/* <ScrollTracker/> */}
-      <NameTracker/>
-      <ParentCom/>
+      {/* <NameTracker/> */}
+      {/* <ParentCom/> */}
+
+      {/*API fecth */}
+
+      <FetchUsers/>
+      <UsersRender/>
     </div>
   )
 }
