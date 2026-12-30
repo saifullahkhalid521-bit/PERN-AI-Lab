@@ -97,7 +97,6 @@ export function UsersRenderFilter() {
     >
       <h2>Users List</h2>
 
-      {/* Search Input */}
       <input
         type="text"
         placeholder="Search user..."
@@ -105,7 +104,6 @@ export function UsersRenderFilter() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {/* Users List */}
       <div>
         {filteredUsers.length > 0 ? (
           filteredUsers.map((user) => (
@@ -124,4 +122,47 @@ export function UsersRenderFilter() {
       </div>
     </div>
   );
+}
+
+export function PostByUser () {
+  const [post , setPost] = useState([]);
+  const [userId , setUserId] = useState(1);
+
+  useEffect(() => {
+
+    async function userData() {
+      
+      const getUser = await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
+
+      const data = await getUser.json();
+
+      setPost(data);
+    }
+    userData();
+  } , [userId])
+
+  return (
+    <div>
+      <select value={userId} onChange={(e) => setUserId(Number(e.target.value))}>
+        <option value="" disabled>Select User</option>
+        <option value="1">01 User</option>
+        <option value="2">02 User</option>
+        <option value="3">03 User</option>
+        <option value="4">04 User</option>
+        <option value="5">05 User</option>
+        <option value="6">06 User</option>
+        <option value="7">07 User</option>
+        <option value="8">08 User</option>
+        <option value="9">09 User</option>
+        <option value="10">10 User</option>
+      </select>
+
+      {post.map((item) => (
+  <div key={item.id}>
+    <h2>{item.title}</h2>
+    <p>{item.body}</p>
+  </div>
+))}
+    </div>
+  )
 }
