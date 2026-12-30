@@ -4,7 +4,7 @@ import {CounterTrackerPR , NameTrackerPR , ColorChangerPR , NoDependencyTracker 
 
 import {Parent , Parent1 , MouseTracker , TimeoutTracker , ScrollTracker , NameTracker , ParentCom} from "./practice/week-11/cleanupFnc"
 
-import {FetchUsers , UsersRender} from "./practice/week-11/apiDataFetch"
+import {FetchUsers , UsersRender , UsersRenderFilter} from "./practice/week-11/apiDataFetch"
 
 function App () {
   return (
@@ -47,6 +47,7 @@ function App () {
 
       <FetchUsers/>
       <UsersRender/>
+      <UsersRenderFilter/>
     </div>
   )
 }
