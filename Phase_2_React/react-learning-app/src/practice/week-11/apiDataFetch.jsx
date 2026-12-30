@@ -81,7 +81,6 @@ export function UsersRenderFilter() {
     getUsers();
   }, []);
 
-  // Filter Users
   const filteredUsers = users.filter((user) =>
     user.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -163,6 +162,65 @@ export function PostByUser () {
     <p>{item.body}</p>
   </div>
 ))}
+    </div>
+  )
+}
+
+export function SearchPosts () {
+  const [post , setPost] = useState([]);
+  const [search , setSearch] = useState("");
+
+  useEffect(() => {
+
+    async function userData() {
+      
+      const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+
+      const data = await response.json();
+
+      setPost(data);
+    }
+    userData();
+  } , []);
+
+  const filteredUserPost = post.filter((post) =>
+    post.title.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return(
+   <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <h2>Post List</h2>
+
+      <input
+        type="text"
+        placeholder="Search Post..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <div>
+        {filteredUserPost.length > 0 ? (
+          filteredUserPost.map((post) => (
+            <div
+              key={post.id}
+              style={{ border: "1px solid white" }}
+            >
+              <h3>{post.title}</h3>
+              <h5>{post.body}</h5>
+              
+            </div>
+          ))
+        ) : (
+          <h3>No Post Found</h3>
+        )}
+      </div>
     </div>
   )
 }
