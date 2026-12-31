@@ -6,6 +6,7 @@ import {Parent , Parent1 , MouseTracker , TimeoutTracker , ScrollTracker , NameT
 
 import {FetchUsers , UsersRender , UsersRenderFilter , PostByUser , SearchPosts} from "./practice/week-11/apiDataFetch"
 
+
 function App () {
   return (
     <div>
@@ -45,12 +46,16 @@ function App () {
 
       {/*API fecth */}
 
-      <FetchUsers/>
-      <UsersRender/>
-      <UsersRenderFilter/>
-      <PostByUser/>
-      <SearchPosts/>
+      {/* <FetchUsers/> */}
+      {/* <UsersRender/> */}
+      {/* <UsersRenderFilter/> */}
+      {/* <PostByUser/> */}
+      {/* <SearchPosts/> */}
+      
+    {/*Loading error */}
+
     </div>
+
   )
 }
 export default App;
