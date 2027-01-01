@@ -497,3 +497,26 @@ const wordsMPtrm = wordsMP.map((ele) => {
   return wod.toUpperCase();
 })
 console.log(wordsMPtrm);
+
+//Hard level 3//
+
+const studentsFL = [
+  { name: "A", marks: 85 },
+  { name: "B", marks: 42 },
+  { name: "C", marks: 67 },
+  { name: "D", marks: 30 },
+  { name: "E", marks: 91 }
+];
+const studensFnM = studentsFL.filter((ele) => {
+  return ele.marks >= 50
+}).reduce((acc , ele) => {
+  acc = acc + ele.marks;
+  return acc;
+}, 0);
+console.log(studensFnM);
+
+const anml = ["cat" , "dog" , "elephant" , "ant"];
+const anmlFLnMP = anml.filter((ele) => {
+  return ele.startsWith("a");
+}).map((ele) => ele.length);
+console.log(anmlFLnMP)
