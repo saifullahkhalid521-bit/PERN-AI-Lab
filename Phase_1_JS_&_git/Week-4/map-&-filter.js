@@ -417,3 +417,29 @@ const items = symbols.map((sym , index) => {
  return {ticker: sym, count: index+1} ; 
 });
 console.log(items);
+
+// ----------------------------------------------------------------------------------------------
+
+const mapArr = [1 , 2 , 3 , 4 , 5];
+const mapArrMP = mapArr.map((arr) => {
+  return arr * arr ;
+})
+console.log(mapArrMP);
+
+const charArr = ["rahul" , "priya" , "amit"];
+const charArrMP = charArr.map((char) => {
+  return char.toUpperCase();
+})
+console.log(charArrMP);
+
+const numArr = [10 , 25 , 30 , 45 , 60];
+const numArrFL = numArr.filter((num) => {
+  return num % 2 === 0;
+})
+console.log(numArrFL);
+
+const numArr1 = [1 , 2 , 3 , 4 , 5 , 6];
+const numArr1FL = numArr1.filter((num) => {
+  return num > 3 ;
+})
+console.log(numArr1FL);
