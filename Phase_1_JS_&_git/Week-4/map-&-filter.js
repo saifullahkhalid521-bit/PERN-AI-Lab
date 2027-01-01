@@ -443,3 +443,57 @@ const numArr1FL = numArr1.filter((num) => {
   return num > 3 ;
 })
 console.log(numArr1FL);
+
+// Mediam level
+
+const usersFL = [
+  { name: "Rahul", age: 22 },
+  { name: "Priya", age: 17 },
+  { name: "Amit", age: 25 },
+  { name: "Sneha", age: 16 }
+];
+
+const usersFLnMP = usersFL.filter((ele) => {
+  return ele.age > 18
+}).map((ele) => {
+  return ele.name;
+})
+console.log(usersFLnMP);
+
+const numbFL = [1 , 2 , 3 , 4 , 5 , 6 , 7 , 8];
+const numbFLnMP = numbFL.filter((ele) => {
+  return ele % 2 === 1
+}).map((ele) => {
+  return ele * 2
+})
+console.log(numbFLnMP);
+
+const productsFL = [
+  { name: "Laptop", price: 50000, inStock: true },
+  { name: "Phone", price: 20000, inStock: false },
+  { name: "Headphones", price: 2000, inStock: true },
+  { name: "Keyboard", price: 1500, inStock: true }
+];
+const productsFLnMP = productsFL.filter((ele) => {
+  return ele.inStock === true;
+}).map((ele) => {
+  return ele.name;
+})
+console.log(productsFLnMP);
+
+const productsFLnRD = productsFL.filter((ele) => {
+  return ele.inStock === true;
+}).reduce((acc , ele) => {
+  acc = acc + ele.price; 
+
+  return acc;
+} , 0);
+console.log(`Total price is : ${productsFLnRD}`);
+
+
+const wordsMP = [" hello " , " world " , " js "];
+const wordsMPtrm = wordsMP.map((ele) => {
+  let wod = ele.trim(" ")
+  return wod.toUpperCase();
+})
+console.log(wordsMPtrm);
